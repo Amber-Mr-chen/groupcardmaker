@@ -1,0 +1,4 @@
+/* local compatibility test only */
+#main:has(.home-reading){--ac-compat:1;background:#fff9ef;color:#422d24}
+#main:has(.home-reading) h1{color:#c94b38;font-family:Georgia,serif}
+#main:has(.home-reading) .copy-step{border-radius:18px;background:#fae9d7;padding:1rem;box-shadow:0 4px 12px #422d2410}
