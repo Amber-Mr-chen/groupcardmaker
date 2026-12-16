@@ -13,18 +13,18 @@
   "sections": [
     {
       "id": "message",
-      "title": "Write a note",
-      "body": "A specific thank-you can be enough: “Thanks for taking my first support shift with me.” Sign with the name your coworker will recognize."
+      "title": "Write a note they’ll recognize",
+      "body": "Enter your name as your coworker knows it. In the message field, try a memory only you two share, like “Thanks for staying late to help with my first Friday handover.”"
     },
     {
       "id": "invitation",
       "title": "If you can’t sign",
-      "body": "You’ll need the original invitation from the organizer. If the card is closed or full, keep a copy of your message and ask them what to do next."
+      "body": "Open the complete signing link from the organizer, including the part after the #. If the card is full or closed, copy your note before leaving and contact the organizer."
     },
     {
       "id": "finish-signing",
       "title": "Leave your farewell",
-      "body": "Add your note to the card."
+      "body": "Check the spelling of your name and message before you submit them for review."
     }
   ],
   "schema": {
@@ -36,5 +36,6 @@
         "url": "https://site.example/sign/"
       }
     ]
-  }
+  },
+  "faq": []
 }

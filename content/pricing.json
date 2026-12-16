@@ -9,27 +9,6 @@
       "href": "/",
       "primary": true,
       "product": "free"
-    },
-    {
-      "label": "Buy Single Card",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "single"
-    },
-    {
-      "label": "Choose monthly Team",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "team"
-    },
-    {
-      "label": "Choose yearly Team",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "team-annual"
     }
   ],
   "sections": [

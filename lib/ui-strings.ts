@@ -19,9 +19,9 @@
 const primary = {
  billingMonthly: "Monthly", billingYearly: "Yearly", billingPeriod: "Team billing period", annualTerms: "Save 17% · Billed $224.50 yearly", choosePlan: "Choose this plan",
  checkoutUnavailable: "Paid checkout is not connected yet. You can still create and send a free card.",
- contactSupport: "Contact support",
+ freeCapacity: "Free cards hold 8 signatures", contactSupport: "Contact support",
  aboutFlow: "How a shared card comes together", aboutCreate: "Create", aboutSign: "Sign", aboutPublish: "Publish",
- contactEmail: "Reply email", contactMessage: "How can we help?", contactSubmit: "Send message", contactSending: "Sending message…", contactSaved: "Your message was stored. We will reply to the email you supplied.", contactFailed: "Your message could not be stored. Please try again; your text is still here.", contactInvalid: "Enter a valid reply email and a message before sending.",
+ contactSubject: "Subject", contactRate: "Too many messages. Try again in an hour.", contactEmail: "Reply email", contactMessage: "How can we help?", contactSubmit: "Send message", contactSending: "Sending message…", contactSaved: "Your message was stored. We will reply to the email you supplied.", contactFailed: "Your message could not be stored. Please try again; your text is still here.", contactInvalid: "Enter a valid reply email and a message before sending.",
 
  recipientLink: "Recipient link", recipientRequired: "Add the recipient link", openCard: "Open card", readError: "This card cannot be opened. Ask the organizer to resend the recipient link.", cardFor: "For", receiptHint: "Let the organiser know you have received your card. Opening this page does not confirm receipt.", confirmReceipt: "Confirm receipt", receiptConfirmed: "Receipt confirmed.", receiptError: "Receipt could not be confirmed. Please try again.",
 
@@ -41,7 +41,7 @@ const primary = {
   signSave: "Add my message",
   signSaving: "Saving your message…",
   faqTitle: "Frequently asked questions",
-  recipient: "Recipient name", groupsize: "Expected signatures", cover: "Cover", prompt: "Message prompt", warm: "Warm", sage: "Sage", navy: "Navy", create: "Create my card", addRecipient: "Add a recipient name", creating: "Creating your card…", invalidSize: "Enter a whole number from 1 to 50.", createError: "Your card could not be created. Please try again.", signingLink: "Signing link", managementLink: "Management link", copy: "Copy", copied: "Copied", free: "Free", personal: "Personal", pro: "Pro", sample: "Sample card", for: "For", sampleMessage: "Thank you for everything. Wishing you all the best!", example: "Fictional example", moreOptions: "More options", linkHint: "Anyone with the signing link can add a message. Keep the management link private.", ready: "Your shared card is ready", signatureLimit: "signatures", management: "Manage card",
+  exampleRecipient:"Maya", tryCard:"Try a fictional farewell for Maya", recipient: "Recipient name", groupsize: "Expected signatures", cover: "Cover", prompt: "Message prompt", warm: "Warm", sage: "Sage", navy: "Navy", create: "Create my card", addRecipient: "Add a recipient name", creating: "Creating your card…", invalidSize: "Enter a whole number from 1 to 50.", createError: "Your card could not be created. Please try again.", signingLink: "Signing link", managementLink: "Management link", copy: "Copy", copied: "Copied", free: "Free", personal: "Personal", pro: "Pro", sample: "Sample card", for: "For", sampleMessage: "Thank you for everything. Wishing you all the best!", example: "Fictional example", moreOptions: "More options", linkHint: "Anyone with the signing link can add a message. Keep the management link private.", ready: "Your shared card is ready", signatureLimit: "signatures", management: "Manage card",
   // toolStart: "Start",
   // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
 } satisfies Record<string, string>;

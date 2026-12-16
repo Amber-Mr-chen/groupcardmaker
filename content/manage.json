@@ -13,23 +13,23 @@
   "sections": [
     {
       "id": "review",
-      "title": "Review the messages",
-      "body": "Use the management link you saved when you made the card. Check names and leave out any notes you don’t want in the finished version."
+      "title": "Review the signatures",
+      "body": "Open your private management link and check the names and notes. To leave out a message, tick the confirmation box and remove that message. Close signing when everyone has had a chance to write."
     },
     {
       "id": "publish",
-      "title": "Hand over the card",
-      "body": "Publishing fixes the approved messages in the finished card. Send the recipient their own link to [view the published card](/card/), not the link you use to manage it."
+      "title": "Publish the final version",
+      "body": "Check the list one last time. Confirm and publish to lock in the messages. Copy the new recipient link and send it yourself. Keep the management link private: anyone with it can delete the card."
     },
     {
       "id": "print",
-      "title": "Print a keepsake",
-      "body": "If your card includes printing, check the pages before you print. If you need printing or more room for signatures, you can upgrade this card; see [plan allowances](/pricing/)."
+      "title": "Keep a digital copy",
+      "body": "Free cards don’t include a print layout. Save the recipient link before leaving this page so you can share the finished card again."
     },
     {
       "id": "return-to-card",
-      "title": "Ready to review?",
-      "body": "Check the card before you send it."
+      "title": "Did your card arrive?",
+      "body": "Review the card again to see whether the recipient confirmed receipt."
     }
   ],
   "schema": {
@@ -41,5 +41,6 @@
         "url": "https://site.example/manage/"
       }
     ]
-  }
+  },
+  "faq": []
 }

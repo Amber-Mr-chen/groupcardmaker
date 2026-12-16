@@ -9,6 +9,7 @@
     {
       "path": "/",
       "contentKey": "home",
+      "toolId": "create-card",
       "title": "Free Online Group Card Maker | Groupcardmaker",
       "description": "Make a free group farewell card with Groupcardmaker. See what fits your group before inviting coworkers, then send one finished card.",
       "index": true,
@@ -76,6 +77,7 @@
     {
       "path": "/sign/",
       "contentKey": "sign",
+      "toolId": "sign-card",
       "title": "Sign a Group Card | Groupcardmaker",
       "description": "Use the signing link from your organizer to leave your name and a farewell message on a Groupcardmaker card.",
       "index": false,
@@ -104,6 +106,7 @@
     {
       "path": "/manage/",
       "contentKey": "manage",
+      "toolId": "manage-card",
       "title": "Manage Your Group Card | Groupcardmaker",
       "description": "Use your management link to review signatures, publish the farewell card and get the link to send your coworker.",
       "index": false,
@@ -132,6 +135,7 @@
     {
       "path": "/card/",
       "contentKey": "card",
+      "toolId": "read-card",
       "title": "View Your Group Card | Groupcardmaker",
       "description": "Open the recipient link to read the farewell card your coworkers made for you on Groupcardmaker.",
       "index": false,
@@ -910,6 +914,7 @@
   "toolSpecs": [
     {
       "id": "create-card",
+      "route": "/",
       "title": "Create my card",
       "jtbd": "Use a recipient name, expected group size and cover to show the matching plan and sample, then create a shared card with separate signing and management links.",
       "inputs": [
@@ -1033,6 +1038,7 @@
     },
     {
       "id": "sign-card",
+      "route": "/sign/",
       "title": "Sign a card",
       "jtbd": "Use a valid signing link to save a contributor’s name and message to the shared card without sign-in, subject to open status and capacity.",
       "inputs": [
@@ -1105,6 +1111,7 @@
     },
     {
       "id": "manage-card",
+      "route": "/manage/",
       "title": "Manage your card",
       "jtbd": "Use a management link to review, moderate and publish the signed card as a fixed snapshot with a separate recipient link, and print it when entitled.",
       "inputs": [
@@ -1190,6 +1197,7 @@
     },
     {
       "id": "read-card",
+      "route": "/card/",
       "title": "View your card",
       "jtbd": "Use the recipient link to display the published card with all approved signed messages and record an optional explicit receipt confirmation.",
       "inputs": [

@@ -13,18 +13,18 @@
   "sections": [
     {
       "id": "open-card",
-      "title": "Find your card",
-      "body": "Open the full recipient link the organizer sent you. If the card doesn’t open, ask them to resend that link."
+      "title": "Open the finished card",
+      "body": "Use the full link the organizer sent you, including everything after the #. If part of the link is missing, ask for a fresh copy. Anyone you forward it to can read the messages."
     },
     {
       "id": "receipt",
-      "title": "Tell them you got it",
-      "body": "You can confirm you received the card if you want the organizer to know. You can read all the notes without confirming."
+      "title": "Let the organizer know it arrived",
+      "body": "After opening your card, you can confirm receipt. This tells the organizer you got it. You can also read every note without sending a confirmation."
     },
     {
       "id": "return-to-notes",
-      "title": "Read your farewell notes",
-      "body": "See what your coworkers wrote for you."
+      "title": "Come back to your notes",
+      "body": "Save the recipient link somewhere private to read your coworkers’ messages again."
     }
   ],
   "schema": {
@@ -36,5 +36,6 @@
         "url": "https://site.example/card/"
       }
     ]
-  }
+  },
+  "faq": []
 }

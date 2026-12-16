@@ -18,55 +18,55 @@
   "sections": [
     {
       "id": "tool",
-      "title": "Plan your card",
-      "body": "Start with the recipient’s name, the expected group size and a cover. Count yourself if you plan to sign, and check with any coworkers who might be inviting people from another department."
+      "title": "Who’s signing?",
+      "body": "Enter the recipient’s name as you’d write it on the envelope. Count everyone who wants to leave a message, including yourself. A free card holds up to 8 signatures. Choose a cover and add an optional prompt to help people get started."
     },
     {
       "id": "how-it-works",
-      "title": "From invite to farewell",
-      "body": "Work backward from the farewell. Leave a gap between the deadline you give coworkers and the time you want to hand over the finished card.",
+      "title": "Two links, two different jobs",
+      "body": "When you create the card, save the organizer’s link before you leave the page. Anyone who has a link can forward it, so check which one you’re sharing.",
       "steps": [
         {
-          "title": "Invite coworkers",
-          "body": "Once you’ve created the card, send the [signing link for contributors](/sign/) in the team chat or a private thread. Tell coworkers the date you need their messages and the time zone you mean."
+          "title": "Invite the team",
+          "body": "Copy the [signing link](/sign/) into a private thread with the coworkers you’re inviting. Include a deadline and time zone. Allow a little time after the deadline to check the notes."
         },
         {
-          "title": "Keep control",
-          "body": "Save the separate [management link for the organizer](/manage/) somewhere only you can reach. Before publishing, review the names as well as the messages, especially if people on the team share a first name."
+          "title": "Review the messages",
+          "body": "Keep the [management link](/manage/) to yourself. Open it to review names and messages before closing the card. If two people share a first name, check whether the recipient will know who wrote each note."
         }
       ]
     },
     {
       "id": "example",
-      "title": "A Friday farewell",
-      "body": "Suppose Maya’s last day is Friday and the people who worked with her are split across shifts. Ask the Thursday crew to write before they leave rather than relying on everyone seeing a Friday message.",
+      "title": "Example: a Friday farewell",
+      "body": "Imagine Maya’s last day is Friday. Six coworkers want to sign, but three of them won’t be in that morning. Send the invitation on Wednesday and ask for notes by the end of Thursday’s shift.",
       "steps": [
         {
-          "title": "Set the tone",
-          "body": "Pick a cover that feels right for the team, then use the sample to picture Maya opening the card. A simple goodbye is enough if the occasion is low-key."
+          "title": "Give the team a starting point",
+          "body": "In the optional prompt, ask a question that invites a story: “What’s one thing Maya taught you that you still do today?”"
         },
         {
-          "title": "Prompt a memory",
-          "body": "Tell coworkers they can thank Maya for one specific thing. For example: “Thanks for showing me the ropes on night shift. I still use your handover checklist.”"
+          "title": "Write the first note",
+          "body": "Use the signing link yourself. A couple of sentences can bring back a whole shift: “Thanks for showing me the ropes on nights, Maya. I still use your handover checklist.”"
         }
       ]
     },
     {
       "id": "delivery-and-limits",
-      "title": "How to give it",
-      "body": "Choose between digital delivery and giving the recipient something on paper. Decide before the farewell if the team wants a copy to hand over in person.",
+      "title": "Hand over the finished card",
+      "body": "When the last note is in, check the card once more before you publish. The version you send is fixed, so make any changes while you can still review the messages.",
       "items": [
         {
-          "title": "Send the finished card",
-          "body": "After you publish, forward the [recipient link for the finished card](/card/) yourself. It opens a fixed version with the approved messages, rather than the draft coworkers were signing."
+          "title": "Send the reading link",
+          "body": "Share the [recipient link](/card/) directly with the person leaving. They can open the finished card without seeing your management controls."
         },
         {
-          "title": "Check the paper copy",
-          "body": "A printable card is a paid option. Paper layouts can differ from what you see on screen, as the [MDN guide to browser printing](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Printing) explains. Check how long notes fall across pages before printing."
+          "title": "Keep the notes together",
+          "body": "For an in-person farewell, open the finished card on a shared screen. Ask contributors first if they’re comfortable with everyone reading their messages."
         },
         {
-          "title": "Start without an account",
-          "body": "You can keep one active free card with up to 8 signatures. If you need to make room for more people, upgrade the same card instead of asking coworkers to write their messages again."
+          "title": "Check delivery",
+          "body": "The recipient can confirm receipt when they open the card. Confirmation is optional, so a missing confirmation doesn’t mean they haven’t read it."
         }
       ]
     },
@@ -79,19 +79,19 @@
   "faq": [
     {
       "question": "Do coworkers need an account to sign?",
-      "answer": "No. Coworkers use their invite to add a name and message without signing in."
+      "answer": "No. They follow the invitation and add their name and message without signing in."
     },
     {
       "question": "Can I make a card for someone who works remotely?",
-      "answer": "Yes. Coworkers can write from different devices, so nobody needs to be in the same office or on the same shift."
+      "answer": "Yes. Everyone can sign from their own device, even if the team works in different offices or on different shifts."
     },
     {
-      "question": "Does Groupcardmaker send the card at a scheduled time?",
-      "answer": "No. Pick a time you can send it yourself, or arrange for a coworker to hand over the printed copy."
+      "question": "Can I schedule delivery?",
+      "answer": "No. You send the finished card yourself. Set a calendar reminder if you want it to arrive just before a farewell call."
     },
     {
-      "question": "What if I’m planning a surprise?",
-      "answer": "Invite people in a thread the recipient isn’t in. Check the membership before sharing, especially if the thread was created for a project the recipient worked on."
+      "question": "How do I keep the card a surprise?",
+      "answer": "Start a new conversation for the invitation rather than using an existing project chat. Check the member list and ask coworkers not to forward the invitation."
     }
   ],
   "schema": {
