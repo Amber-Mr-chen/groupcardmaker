@@ -1,0 +1,1453 @@
+{
+  "title": "Online Group Card Maker",
+  "description": "Plan a group farewell card, invite coworkers to sign, and send one finished card with a separate recipient link.",
+  "brandName": "Groupcardmaker",
+  "domain": "groupcardmaker.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Free Online Group Card Maker | Groupcardmaker",
+      "description": "Make a free group farewell card with Groupcardmaker. See what fits your group before inviting coworkers, then send one finished card.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Group Card Maker",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "9252021b80111d5a71d3efb090ce60f79eb7d643b89d8bf5962b185d39b2ee3d",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:3f12e7d8d866014644e189e06fb33100771d36e6f66474703ac398bade19e7fe",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Group Card Maker Pricing | Groupcardmaker",
+      "description": "Group card maker pricing for a small farewell, a one-time printable card, or recurring team farewells. Compare plans from Groupcardmaker.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "33c2510663a8342f3d4c141b27ce6f7c57e886f26ae1727b0662312666571048",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:466bf3744e7d53be1994680df9e1fa12369878238ba74adf5d876126a8b79ce0",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/sign/",
+      "contentKey": "sign",
+      "title": "Sign a Group Card | Groupcardmaker",
+      "description": "Use the signing link from your organizer to leave your name and a farewell message on a Groupcardmaker card.",
+      "index": false,
+      "canonical": "/sign/",
+      "navLabel": "Sign a Card",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/sign/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "0ed7af4c3ff5c80249bae03db8fdaa159d41ab8cf5a5cd5fad8287a2ff766321",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:bf82266b78ec38715cb354ae40da84598ee049631ad3047bde2fc3ce0027c481",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/manage/",
+      "contentKey": "manage",
+      "title": "Manage Your Group Card | Groupcardmaker",
+      "description": "Use your management link to review signatures, publish the farewell card and get the link to send your coworker.",
+      "index": false,
+      "canonical": "/manage/",
+      "navLabel": "Manage Your Card",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/manage/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "c972a7f89556509ccc9fd7d479f586bfb49e8781ec877d3c3e892ffc677e0546",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:677d5e67955a32de3e604abe04f1e0e11417f48c4aa0cc8ab29c9dd2052447b8",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/card/",
+      "contentKey": "card",
+      "title": "View Your Group Card | Groupcardmaker",
+      "description": "Open the recipient link to read the farewell card your coworkers made for you on Groupcardmaker.",
+      "index": false,
+      "canonical": "/card/",
+      "navLabel": "View Your Card",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/card/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1a3844216d84a98b8db851dcd1f515e3b7f077735110240a4852364d052f79a8",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:9ea388d75a624ad60b2d1283f226b5ab84a0db818ce5370c2ef4059ddc397681",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Groupcardmaker",
+      "description": "Learn who Groupcardmaker is for, how a farewell card comes together and who runs the site.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "23d2c160d1db774e95d16352b400e2bd05517d29c49c13d20e64771ce0a3f29c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:6df928aaf5788de8dd768a7611422bf193bc2a8348af13c2752855e23cafc072",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Group Card Support | Groupcardmaker",
+      "description": "Use the contact form for help with a card preview, signing or publishing, billing, or a request about your personal information.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact Support",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b3ab29d9be5053dd9b2ff1ad64e22b98af33ee167155366304caf3a1806b74c2",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:de45fd4be9cf72704586baa37360a6812d90c1fc54093d5554c35d7be621a281",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Group Card Privacy Policy | Groupcardmaker",
+      "description": "See which details Groupcardmaker uses to run your card, who can see signed messages, and how to ask about your personal information.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "05bda73c0e7701d138b79813689b246e867954d7de10d5853b32776dfce68ea3",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:103c00c2b0377f2f5f23f9baf519417d274cec3a8622c5417d34b8eb92360a3b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Group Card Terms of Service | Groupcardmaker",
+      "description": "Read the terms for organizing and signing cards, sharing card links, buying a plan and using Groupcardmaker responsibly.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms of Service",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "c883d22b6036c4d5332c588633b083238918cb1251f48246b02df18aae820dd4",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:1825201487cab41b9d57f04108a5c290d168651e21c18a7012d6afdd3bb1e16b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/refunds/",
+      "contentKey": "refunds",
+      "title": "Group Card Refunds and Cancellation | Groupcardmaker",
+      "description": "Understand the difference between cancelling Team and asking for a refund, and find the right form for a purchase issue.",
+      "index": false,
+      "canonical": "/refunds/",
+      "navLabel": "Refunds and Cancellation",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refunds/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e785d8e83485e048af8c7990b8467a2da400f5b05e7e8b194bd2abca78c631d6",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:c85041f915f63ecfa60501e34fcfc36efd74c959f01d4cb1ad1967849afe9f31",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy | Groupcardmaker",
+      "description": "Find out what browser storage is, how to manage it, and what to check if blocking it affects checkout.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy | Groupcardmaker",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "4aa7c0fc572f377ece1e00c185d2a99beb8836f94351b7b57d08f43f837ebc5e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:7db3fa88cc0930e48a7bd279fc36d22cfb826576e73257fd4fde3c98b1ad4dab",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Request a Refund | Groupcardmaker",
+      "description": "Find the details to include when asking Groupcardmaker to review a charge for a card or plan.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Request a Refund | Groupcardmaker",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e4ae091c48edd61fa4770e3ae947bca00d4858550418c047ee28ff5ddf15b021",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:cb28a5c583018b23b4787a29e1eebfd9d44d07bc6f90aafbc984c1cdad71bdba",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-16"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Group Card Maker",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#ebaea5",
+    "surface": "#ffffff",
+    "text": "#30282a",
+    "accent": "#982f3f",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      ""
+    ],
+    "typeScale": 1.25,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 80,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#ebaea5",
+      "surface": "#ffffff",
+      "text": "#30282a",
+      "accent": "#982f3f",
+      "secondary": "#30564b",
+      "gradient": {
+        "angle": 150,
+        "from": "#e19f99",
+        "to": "#d28886"
+      },
+      "font": "'Public Sans', Arial, sans-serif",
+      "headingFont": "'Newsreader', Georgia, serif"
+    },
+    "variantDefaults": {
+      "tool": "",
+      "hero": "",
+      "actions": ""
+    },
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.85,
+        "group": 1.05,
+        "section": 1.1
+      },
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.7,
+        "distance": 0.7,
+        "ease": "ease-out"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Every goodbye has more than one voice.",
+      "lede": "Collect your coworkers’ signed farewell notes in one card, with room checked before you invite them."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "group",
+          "variant": "HeroTool：只含紧凑H1及一体工具；intro在工具之后",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "紧凑工具题名"
+            },
+            {
+              "type": "tool",
+              "variant": "初始单轨；姓名人数封面有效后在同框展开样卡和方案；真实保存后用双权限链接替换样卡",
+              "source": "tool",
+              "emphasis": "lead",
+              "capability": "create-card"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "steps",
+              "source": "how-it-works",
+              "span": 5
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "example"
+                },
+                {
+                  "type": "media",
+                  "variant": "章节中的无字原创合签场景，不能代替可运行样卡",
+                  "source": "example"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "delivery-and-limits"
+        },
+        {
+          "type": "actions",
+          "variant": "唯一Closing指向本页#tool",
+          "source": "start-card"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "variant": "工具包Plans内共享Free与Single Card各一次，Team账期切换；Single Card重点强调",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/sign/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "hero"
+              },
+              {
+                "type": "tool",
+                "variant": "HeroTool，链接有效时自动载入卡；姓名与正文以及持续确认",
+                "source": "message",
+                "capability": "sign-card"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "invitation"
+          },
+          {
+            "type": "actions",
+            "source": "finish-signing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/manage/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "hero"
+              },
+              {
+                "type": "tool",
+                "variant": "HeroTool，真实审核、发布与打印的一个工作表面，按当前任务渐进显示",
+                "source": "review",
+                "capability": "manage-card"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "publish"
+          },
+          {
+            "type": "prose",
+            "source": "print"
+          },
+          {
+            "type": "actions",
+            "source": "return-to-card"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/card/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "hero"
+              },
+              {
+                "type": "tool",
+                "variant": "HeroTool，完整留言即主要产物；自愿确认在真实成卡后",
+                "source": "open-card",
+                "capability": "read-card"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "receipt"
+          },
+          {
+            "type": "actions",
+            "source": "return-to-notes"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "variant": "配代码绘制的创建、签写、发布数据流示意，不冒充截图",
+            "source": "method"
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "prose",
+            "source": "ownership"
+          },
+          {
+            "type": "actions",
+            "variant": "正文谈到使用时提供/#tool入口，不作站点地图",
+            "label": "Create my card"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "真实支持表单data-shipsite-contact：Email、Subject、Message及Send messa"
+          },
+          {
+            "type": "prose",
+            "source": "what-to-include"
+          },
+          {
+            "type": "prose",
+            "source": "before-you-write"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "information-we-use"
+          },
+          {
+            "type": "prose",
+            "source": "who-can-see-it"
+          },
+          {
+            "type": "prose",
+            "source": "your-requests"
+          },
+          {
+            "type": "prose",
+            "source": "browser-storage"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "your-card"
+          },
+          {
+            "type": "prose",
+            "source": "paid-plans"
+          },
+          {
+            "type": "prose",
+            "source": "prohibited-conduct"
+          },
+          {
+            "type": "prose",
+            "source": "liability"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refunds/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "stop-a-renewal"
+          },
+          {
+            "type": "prose",
+            "source": "refund-review"
+          },
+          {
+            "type": "prose",
+            "source": "consumer-rights"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "checkout-storage"
+          },
+          {
+            "type": "prose",
+            "source": "browser-settings"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "request-details"
+          },
+          {
+            "type": "prose",
+            "source": "check-the-policy"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "variant": "HeroTool：只含紧凑H1及一体工具；intro在工具之后",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "紧凑工具题名"
+              },
+              {
+                "type": "tool",
+                "variant": "初始单轨；姓名人数封面有效后在同框展开样卡和方案；真实保存后用双权限链接替换样卡",
+                "source": "tool",
+                "emphasis": "lead",
+                "capability": "create-card"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "steps",
+                "source": "how-it-works",
+                "span": 5
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "example"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "章节中的无字原创合签场景，不能代替可运行样卡",
+                    "source": "example"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "delivery-and-limits"
+          },
+          {
+            "type": "actions",
+            "variant": "唯一Closing指向本页#tool",
+            "source": "start-card"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "create-card",
+      "title": "Create my card",
+      "jtbd": "Use a recipient name, expected group size and cover to show the matching plan and sample, then create a shared card with separate signing and management links.",
+      "inputs": [
+        {
+          "id": "recipient",
+          "kind": "text",
+          "label": "Recipient name",
+          "placeholder": "Who is leaving?",
+          "required": true
+        },
+        {
+          "id": "groupsize",
+          "kind": "number",
+          "label": "Expected signatures",
+          "required": true
+        },
+        {
+          "id": "cover",
+          "kind": "select",
+          "label": "Cover",
+          "required": true,
+          "options": [
+            {
+              "value": "warm",
+              "label": "Warm"
+            },
+            {
+              "value": "sage",
+              "label": "Sage"
+            },
+            {
+              "value": "navy",
+              "label": "Navy"
+            }
+          ]
+        },
+        {
+          "id": "prompt",
+          "kind": "text",
+          "label": "Message prompt",
+          "multiline": true
+        }
+      ],
+      "output": {
+        "label": "Your shared card",
+        "description": "有效输入后计算匹配档位并呈现明确标注的样卡；实际创建后返回用途分离的签写、管理链接，复制结果不声称已送达。"
+      },
+      "acceptance": [
+        {
+          "id": "free-shared",
+          "given": {
+            "recipient": "Maya",
+            "groupsize": "6",
+            "cover": "sage",
+            "prompt": "Thank Maya for one specific thing."
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Maya"
+            },
+            {
+              "kind": "contains",
+              "value": "Free"
+            },
+            {
+              "kind": "contains",
+              "value": "Signing link"
+            },
+            {
+              "kind": "contains",
+              "value": "Management link"
+            }
+          ]
+        },
+        {
+          "id": "paid-preview",
+          "given": {
+            "recipient": "Jordan",
+            "groupsize": "12",
+            "cover": "navy"
+          },
+          "expect": [],
+          "actions": [
+            {
+              "do": "assert-text",
+              "target": "[data-plan-match]",
+              "contains": "Single Card"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-plan-match]",
+              "contains": "$4.99"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-card-sample]",
+              "contains": "Jordan"
+            }
+          ]
+        },
+        {
+          "id": "invalid-size",
+          "given": {
+            "recipient": "Maya",
+            "groupsize": "0",
+            "cover": "sage"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Enter at least 1 expected signature."
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "server",
+      "privacy": "upload-ephemeral",
+      "privacyNote": "预检与样卡在浏览器；创建共享记录进入项目隔离Cloudflare Workers与D1，不调用模型或外部分析提供方。此处server表示本站共享存储而非生成接口；数据随卡片生命周期保留，不承诺即时删除或固定保留天数。随机高熵三类权限分离，私密凭据不进分析。"
+    },
+    {
+      "id": "sign-card",
+      "title": "Sign a card",
+      "jtbd": "Use a valid signing link to save a contributor’s name and message to the shared card without sign-in, subject to open status and capacity.",
+      "inputs": [
+        {
+          "id": "signinglink",
+          "kind": "text",
+          "label": "Signing link",
+          "required": true
+        },
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Your name",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Your message",
+          "required": true,
+          "multiline": true
+        }
+      ],
+      "output": {
+        "label": "Your message is saved.",
+        "description": "服务端原子校验权限、开放状态和剩余容量后保存一条真实留言；持续显示姓名、原文和成功确认；失败保留本设备草稿。"
+      },
+      "acceptance": [
+        {
+          "id": "save-note",
+          "given": {
+            "signinglink": "test-open-sign",
+            "name": "Alex",
+            "message": "Thanks for showing me the ropes on night shift.\nI still use your handover checklist."
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Your message is saved."
+            },
+            {
+              "kind": "contains",
+              "value": "Alex"
+            },
+            {
+              "kind": "contains",
+              "value": "I still use your handover checklist."
+            }
+          ]
+        },
+        {
+          "id": "closed",
+          "given": {
+            "signinglink": "test-closed-sign",
+            "name": "Alex",
+            "message": "Wishing you all the best."
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "This card is closed for signing. Ask the organizer for help."
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "server",
+      "privacy": "upload-ephemeral",
+      "privacyNote": "姓名和留言发送到项目专用Cloudflare Workers与D1，服务端鉴权并防重复。非临时上传：实际共享卡保留至撤销或删除策略执行，不向模型提供方发送。测试凭据由测试种子创建真实共享记录，不在生产开启后门。"
+    },
+    {
+      "id": "manage-card",
+      "title": "Manage your card",
+      "jtbd": "Use a management link to review, moderate and publish the signed card as a fixed snapshot with a separate recipient link, and print it when entitled.",
+      "inputs": [
+        {
+          "id": "managementlink",
+          "kind": "text",
+          "label": "Management link",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Published card",
+        "description": "审核姓名原文，删除不当留言，关闭签写，明确确认后发布固定快照并返回独立收件链接；服务端校验打印权益后提供实际分页预览与浏览器打印。可撤销凭据或删除卡，原链接随即失效。"
+      },
+      "acceptance": [
+        {
+          "id": "review-publish",
+          "given": {
+            "managementlink": "test-paid-manage"
+          },
+          "expect": [
+            {
+              "kind": "not-contains",
+              "value": "Good luck."
+            }
+          ],
+          "actions": [
+            {
+              "do": "assert-text",
+              "target": "[data-message-list]",
+              "contains": "Alex"
+            },
+            {
+              "do": "click",
+              "target": "[data-remove-message=Sam]"
+            },
+            {
+              "do": "click",
+              "target": "Confirm removal"
+            },
+            {
+              "do": "click",
+              "target": "Publish card"
+            },
+            {
+              "do": "click",
+              "target": "Confirm publication"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "Recipient link"
+            }
+          ]
+        },
+        {
+          "id": "print-preview",
+          "given": {
+            "managementlink": "test-paid-manage"
+          },
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Preview print"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-print-preview]",
+              "contains": "Thanks for showing me the ropes."
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-print-page]",
+              "min": 1
+            }
+          ]
+        }
+      ],
+      "execution": "server",
+      "privacy": "upload-ephemeral",
+      "privacyNote": "项目Cloudflare Workers与D1鉴权、审核与固定快照；浏览器排版打印。管理凭据不公开、不进入分析；打印数据在服务端验证当前卡权益后返回。测试付款权益须真实测试模式订单授权或隔离数据库种子，不凭前端标记。"
+    },
+    {
+      "id": "read-card",
+      "title": "View your card",
+      "jtbd": "Use the recipient link to display the published card with all approved signed messages and record an optional explicit receipt confirmation.",
+      "inputs": [
+        {
+          "id": "recipientlink",
+          "kind": "text",
+          "label": "Recipient link",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Your farewell card",
+        "description": "显示完整固定快照，保留每段留言与署名，先可完整阅读再选择确认，打开页面或复制链接不产生确认。"
+      },
+      "acceptance": [
+        {
+          "id": "read-and-confirm",
+          "given": {
+            "recipientlink": "test-published-recipient"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Maya"
+            },
+            {
+              "kind": "contains",
+              "value": "Alex"
+            },
+            {
+              "kind": "contains",
+              "value": "Sam"
+            }
+          ],
+          "actions": [
+            {
+              "do": "assert-text",
+              "target": "[data-published-card]",
+              "contains": "Thanks for showing me the ropes."
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-published-card]",
+              "contains": "Good luck."
+            },
+            {
+              "do": "click",
+              "target": "Confirm receipt"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-receipt-status]",
+              "contains": "Receipt confirmed."
+            }
+          ]
+        },
+        {
+          "id": "bad-link",
+          "given": {
+            "recipientlink": "invalid-recipient-link"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "This card cannot be opened. Ask the organizer to resend the recipient link."
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "server",
+      "privacy": "upload-ephemeral",
+      "privacyNote": "项目Cloudflare Workers与D1读取已发布快照，仅主动确认才记录收件事件。只读凭据不能签写、管理或打印未授权数据；持链接者可以转发，不宣传绝对私密。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Use a recipient name, expected group size and cover to show the matching plan and sample, then create a shared card with separate signing and management links.",
+      "Use a valid signing link to save a contributor’s name and message to the shared card without sign-in, subject to open status and capacity.",
+      "Use a management link to review, moderate and publish the signed card as a fixed snapshot with a separate recipient link, and print it when entitled.",
+      "Use the recipient link to display the published card with all approved signed messages and record an optional explicit receipt confirmation."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "f90ebe68f505da4e0f00bee188423c7d86cc65af8b72142cd2e1d8d095766271",
+  "assetPlan": [
+    {
+      "path": "/images/farewell-hands.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "An original illustration of three hands bringing blank cards together.",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "example",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/entities/cards.svg",
+      "subject": "Cards",
+      "purpose": "",
+      "alt": "Cards",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Cards",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/signatures-per-card.svg",
+      "subject": "Signatures per card",
+      "purpose": "",
+      "alt": "Signatures per card",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Signatures per card",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/printable-cards.svg",
+      "subject": "Printable cards",
+      "purpose": "",
+      "alt": "Printable cards",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Printable cards",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#EBAEA5;--surface:#FFFFFF;--surface-alt:#F7D3CD;--text:#30282A;--accent:#982F3F;--on-accent:#FFFFFF;--secondary:#30564B;--line:#75696C;--radius:16px;--font-body:'Public Sans',sans-serif;--font-heading:'Newsreader',serif}html{background:var(--background);color:var(--text)}body{font-family:var(--font-body);line-height:1.6}h1,h2,h3{font-family:var(--font-heading);font-weight:600;text-wrap:balance}p,li{text-wrap:pretty}a{color:var(--accent);text-underline-offset:.2em}a:hover{color:#70202F}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.ss-tool,.ss-plan{background:var(--surface);border-radius:var(--radius)}.ss-primary{background:var(--accent);color:var(--on-accent);border:2px solid var(--accent);border-radius:10px;transition:background-color .16s ease,transform .16s ease}.ss-primary:hover{background:#822535;border-color:#822535}.ss-primary:active{background:#70202F;border-color:#70202F;transform:translateY(2px)}.ss-primary[aria-disabled=true],.ss-primary:disabled{background:#C28D94;border-color:#8D6369;color:#30282A}.ss-secondary{background:var(--surface);color:var(--accent);border:2px solid var(--accent);border-radius:10px}.ss-secondary:hover{background:var(--surface-alt)}.ss-secondary:active{background:#EBAEA5;transform:translateY(2px)}.ss-secondary:disabled{color:#75696C;border-color:#75696C;background:#F1E9E9}input,select,textarea{box-sizing:border-box;background:var(--surface);color:var(--text);border:2px solid var(--line);border-radius:8px;font:inherit}input:hover,select:hover,textarea:hover{border-color:var(--accent)}input:disabled,select:disabled,textarea:disabled{background:#E8DFDF;color:#62565A;border-color:#8D7E83}select{appearance:none;background-image:none}input[type=checkbox],input[type=radio]{accent-color:var(--accent)}.ss-field-label,summary{font-family:var(--font-body);font-weight:600}summary:hover{color:var(--accent)}[data-card-sample],[data-published-card]{background:var(--surface-alt);border-radius:12px}[data-signature-name]{font-weight:700}[data-message-body]{white-space:pre-wrap;overflow-wrap:anywhere}[data-tool-output]{overflow-wrap:anywhere;animation:result-in .16s ease-out}@keyframes result-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}[data-plan-match],.ss-plan-price{font-variant-numeric:tabular-nums}[aria-current=page]{text-decoration:underline;text-decoration-thickness:2px}::selection{background:var(--accent);color:var(--on-accent)}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "create-card",
+      "sign-card",
+      "manage-card",
+      "read-card"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Newsreader:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/farewell-hands.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Cards",
+      "links": [
+        {
+          "label": "Group Card Maker",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Sign a Card",
+          "href": "/sign/"
+        },
+        {
+          "label": "Manage Your Card",
+          "href": "/manage/"
+        },
+        {
+          "label": "View Your Card",
+          "href": "/card/"
+        }
+      ]
+    },
+    {
+      "title": "Help",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact Support",
+          "href": "/contact/"
+        },
+        {
+          "label": "Request a Refund",
+          "href": "/refund/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Refunds and Cancellation",
+          "href": "/refunds/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Groupcardmaker is an independent site run by its owner. It is not affiliated with other similarly named group-card services."
+}

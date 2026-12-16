@@ -1,0 +1,182 @@
+{
+  "title": "Group Card Maker Pricing | Groupcardmaker",
+  "description": "Group card maker pricing for a small farewell, a one-time printable card, or recurring team farewells. Compare plans from Groupcardmaker.",
+  "h1": "Group Card Maker Pricing",
+  "heroText": "Choose a plan for one coworker’s farewell or for a team that sends cards regularly.",
+  "ctas": [
+    {
+      "label": "Create a free card",
+      "href": "/",
+      "primary": true,
+      "product": "free"
+    },
+    {
+      "label": "Buy Single Card",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "single"
+    },
+    {
+      "label": "Choose monthly Team",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "team"
+    },
+    {
+      "label": "Choose yearly Team",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "team-annual"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Choose your plan",
+      "body": "Prices are in US dollars. Checkout shows any tax.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "**$0**. Send a finished card online without asking anyone to sign in."
+        },
+        {
+          "title": "Single Card",
+          "body": "**$4.99 once**. Fit more coworkers on the card you already started and keep a copy you can print."
+        },
+        {
+          "title": "Team",
+          "body": "**$22.45 a month**. Give each farewell a card you can share and print without checking out for every card."
+        },
+        {
+          "title": "Team",
+          "body": "**$18.71 a month** · Save 17% · Billed $224.50 yearly. For organizers planning farewells throughout the year."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare plan limits",
+      "body": "Both Team billing periods have the same monthly allowances.",
+      "table": {
+        "caption": "Card limits by plan",
+        "columns": [
+          "Allowance",
+          "Free",
+          "Single Card",
+          "Team"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Cards",
+              "1 active card",
+              "1 per purchase",
+              "5 per month"
+            ]
+          },
+          {
+            "cells": [
+              "Signatures per card",
+              "8",
+              "50",
+              "50"
+            ]
+          },
+          {
+            "cells": [
+              "Printable cards",
+              "None",
+              "1",
+              "5 per month"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Secure checkout. Cancel anytime."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When should I upgrade a card?",
+      "answer": "Upgrade when you expect more signatures than the free card can hold or when you need to print the finished card. You can upgrade the card you already started."
+    },
+    {
+      "question": "What if I’ve used my Team allowance?",
+      "answer": "Check the next reset date when you [manage your card](/manage/). Unused cards don’t roll over. You can buy a Single Card upgrade for the current card, or use free digital delivery within its limits."
+    },
+    {
+      "question": "What happens when I cancel Team?",
+      "answer": "Your plan stays active until the end of the paid period and won’t renew. Cancelling does not remove existing messages or published cards."
+    },
+    {
+      "question": "How do refunds work?",
+      "answer": "See [Refunds and Cancellation](/refunds/) for eligibility and how to request a refund. A refund removes the paid benefits for that purchase, not the messages already collected or the published online card."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When should I upgrade a card?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Upgrade when you expect more signatures than the free card can hold or when you need to print the finished card. You can upgrade the card you already started."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I’ve used my Team allowance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Check the next reset date when you manage your card. Unused cards don’t roll over. You can buy a Single Card upgrade for the current card, or use free digital delivery within its limits."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when I cancel Team?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your plan stays active until the end of the paid period and won’t renew. Cancelling does not remove existing messages or published cards."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do refunds work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "See Refunds and Cancellation for eligibility and how to request a refund. A refund removes the paid benefits for that purchase, not the messages already collected or the published online card."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

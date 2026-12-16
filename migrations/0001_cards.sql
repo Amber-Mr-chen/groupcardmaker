@@ -1,0 +1,11 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE cards(id TEXT PRIMARY KEY,organizer_id TEXT NOT NULL,recipient TEXT NOT NULL,expected_size INTEGER,cover TEXT,prompt TEXT,status TEXT DEFAULT 'open',tier TEXT DEFAULT 'free',capacity INTEGER DEFAULT 8,print_allowed INTEGER DEFAULT 0,receipt_at TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE UNIQUE INDEX one_active_free ON cards(organizer_id) WHERE tier='free' AND status!='published';
+CREATE TABLE card_links(hash TEXT PRIMARY KEY,card_id TEXT REFERENCES cards(id) ON DELETE CASCADE,role TEXT,generation INTEGER DEFAULT 1,revoked_at TEXT);
+CREATE TABLE messages(id TEXT PRIMARY KEY,card_id TEXT REFERENCES cards(id) ON DELETE CASCADE,contributor_hash TEXT,name TEXT,body TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP,UNIQUE(card_id,contributor_hash));
+CREATE TABLE snapshots(card_id TEXT PRIMARY KEY REFERENCES cards(id) ON DELETE CASCADE,version TEXT,recipient TEXT,cover TEXT,messages_json TEXT,published_at TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE card_visitors(card_id TEXT REFERENCES cards(id) ON DELETE CASCADE,visitor_hash TEXT,role TEXT,expires_at INTEGER,PRIMARY KEY(card_id,visitor_hash,role));
+CREATE TABLE idempotency(scope TEXT,key TEXT,request_hash TEXT,response_json TEXT,expires_at INTEGER,PRIMARY KEY(scope,key));
+CREATE TABLE rate_limits(bucket TEXT,window_start INTEGER,count INTEGER,expires_at INTEGER,PRIMARY KEY(bucket,window_start));
+CREATE TABLE shipsite_contact_messages(id TEXT PRIMARY KEY,email TEXT,subject TEXT,message TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP,status TEXT DEFAULT 'new');
+CREATE TABLE shipsite_events(id TEXT PRIMARY KEY,name TEXT,path TEXT,props TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP);

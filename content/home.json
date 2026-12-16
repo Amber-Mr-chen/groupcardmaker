@@ -1,0 +1,151 @@
+{
+  "title": "Free Online Group Card Maker | Groupcardmaker",
+  "description": "Make a free group farewell card with Groupcardmaker. See what fits your group before inviting coworkers, then send one finished card.",
+  "h1": "Online Group Card Maker",
+  "heroText": "Make a free card for a coworker’s farewell with Groupcardmaker. See a sample and the plan that fits your group before you ask anyone to sign.",
+  "ctas": [
+    {
+      "label": "Create my card",
+      "href": "/#tool",
+      "primary": true
+    },
+    {
+      "label": "See plan prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Plan your card",
+      "body": "Start with the recipient’s name, the expected group size and a cover. Count yourself if you plan to sign, and check with any coworkers who might be inviting people from another department."
+    },
+    {
+      "id": "how-it-works",
+      "title": "From invite to farewell",
+      "body": "Work backward from the farewell. Leave a gap between the deadline you give coworkers and the time you want to hand over the finished card.",
+      "steps": [
+        {
+          "title": "Invite coworkers",
+          "body": "Once you’ve created the card, send the [signing link for contributors](/sign/) in the team chat or a private thread. Tell coworkers the date you need their messages and the time zone you mean."
+        },
+        {
+          "title": "Keep control",
+          "body": "Save the separate [management link for the organizer](/manage/) somewhere only you can reach. Before publishing, review the names as well as the messages, especially if people on the team share a first name."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "A Friday farewell",
+      "body": "Suppose Maya’s last day is Friday and the people who worked with her are split across shifts. Ask the Thursday crew to write before they leave rather than relying on everyone seeing a Friday message.",
+      "steps": [
+        {
+          "title": "Set the tone",
+          "body": "Pick a cover that feels right for the team, then use the sample to picture Maya opening the card. A simple goodbye is enough if the occasion is low-key."
+        },
+        {
+          "title": "Prompt a memory",
+          "body": "Tell coworkers they can thank Maya for one specific thing. For example: “Thanks for showing me the ropes on night shift. I still use your handover checklist.”"
+        }
+      ]
+    },
+    {
+      "id": "delivery-and-limits",
+      "title": "How to give it",
+      "body": "Choose between digital delivery and giving the recipient something on paper. Decide before the farewell if the team wants a copy to hand over in person.",
+      "items": [
+        {
+          "title": "Send the finished card",
+          "body": "After you publish, forward the [recipient link for the finished card](/card/) yourself. It opens a fixed version with the approved messages, rather than the draft coworkers were signing."
+        },
+        {
+          "title": "Check the paper copy",
+          "body": "A printable card is a paid option. Paper layouts can differ from what you see on screen, as the [MDN guide to browser printing](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Printing) explains. Check how long notes fall across pages before printing."
+        },
+        {
+          "title": "Start without an account",
+          "body": "You can keep one active free card with up to 8 signatures. If you need to make room for more people, upgrade the same card instead of asking coworkers to write their messages again."
+        }
+      ]
+    },
+    {
+      "id": "start-card",
+      "title": "Ready to make the card?",
+      "body": "Start with the person you’re saying goodbye to."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do coworkers need an account to sign?",
+      "answer": "No. Coworkers use their invite to add a name and message without signing in."
+    },
+    {
+      "question": "Can I make a card for someone who works remotely?",
+      "answer": "Yes. Coworkers can write from different devices, so nobody needs to be in the same office or on the same shift."
+    },
+    {
+      "question": "Does Groupcardmaker send the card at a scheduled time?",
+      "answer": "No. Pick a time you can send it yourself, or arrange for a coworker to hand over the printed copy."
+    },
+    {
+      "question": "What if I’m planning a surprise?",
+      "answer": "Invite people in a thread the recipient isn’t in. Check the membership before sharing, especially if the thread was created for a project the recipient worked on."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Groupcardmaker",
+        "url": "https://site.example/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do coworkers need an account to sign?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Coworkers use their invite to add a name and message without signing in."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I make a card for someone who works remotely?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Coworkers can write from different devices, so nobody needs to be in the same office or on the same shift."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Groupcardmaker send the card at a scheduled time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Pick a time you can send it yourself, or arrange for a coworker to hand over the printed copy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I’m planning a surprise?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Invite people in a thread the recipient isn’t in. Check the membership before sharing, especially if the thread was created for a project the recipient worked on."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "title": "About Groupcardmaker",
+  "description": "Learn who Groupcardmaker is for, how a farewell card comes together and who runs the site.",
+  "h1": "About Groupcardmaker",
+  "heroText": "Groupcardmaker is for coworkers who want to sign the same farewell card even when they work in different places.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "method",
+      "title": "How cards come together",
+      "body": "Your browser lays out the [group farewell card](/) from the recipient’s name, cover and collected notes. Groupcardmaker saves the shared card online so coworkers can write from different devices and the recipient can open the organizer’s finished version."
+    },
+    {
+      "id": "scope",
+      "title": "Where we stop",
+      "body": "Groupcardmaker leaves the farewell in the organizer’s hands: it doesn’t arrange gifts, send automatic reminders or run an approval process for your company."
+    },
+    {
+      "id": "ownership",
+      "title": "Who runs it",
+      "body": "Groupcardmaker is an independent site run by its owner, with no affiliation with any other card-making brand. If a farewell card isn’t working as expected, [write to the site owner](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "name": "About Groupcardmaker",
+        "url": "https://site.example/about/",
+        "about": {
+          "@type": "Organization",
+          "name": "Groupcardmaker",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "About",
+            "item": "https://site.example/about/"
+          }
+        ]
+      }
+    ]
+  }
+}

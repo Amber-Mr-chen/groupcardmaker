@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-16T10:31:52.998Z",
+  "assets": {
+    "/images/farewell-hands.png": {
+      "path": "/images/farewell-hands.png",
+      "width": 1200,
+      "height": 630,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#f7d3cd",
+        "#fefdfd",
+        "#526b61",
+        "#e2b0ae",
+        "#ccb8b1"
+      ],
+      "contentDescription": "Flat illustration of three arms extending from different directions, bringing overlapping blank white cards together against a pale pink background.",
+      "subjectTags": [
+        "hands",
+        "cards",
+        "illustration",
+        "pink",
+        "together"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 95,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-16T10:31:52.998Z",
+      "sourceEtag": "f90c93652e55228041a35b3aa62c21b3"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-16T10:31:52.998Z"
+  }
+}

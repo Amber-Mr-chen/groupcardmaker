@@ -1,0 +1,76 @@
+name = "groupcardmaker"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+# An address the site does not have gets the built 404.html with status 404,
+# not an empty body (Mashup Maker's blank 404, 2026-11-24).
+not_found_handling = "404-page"
+
+[observability]
+enabled = true
+
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[vars]
+SHIPSITE_PROJECT_ID = "prj_909f54a5-de7"
+NEXT_PUBLIC_SITE_URL = "https://prj-909f54a5-de7-groupcardmaker.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+
+[env.preview]
+name = "groupcardmaker-preview"
+workers_dev = true
+
+[env.preview.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.preview.observability]
+enabled = true
+
+[env.preview.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.preview.vars]
+SHIPSITE_PROJECT_ID = "prj_909f54a5-de7"
+NEXT_PUBLIC_SITE_URL = "https://prj-909f54a5-de7-groupcardmaker.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "preview"
+
+[env.production]
+name = "groupcardmaker"
+workers_dev = true
+
+[env.production.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.production.observability]
+enabled = true
+
+[env.production.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.production.vars]
+SHIPSITE_PROJECT_ID = "prj_909f54a5-de7"
+NEXT_PUBLIC_SITE_URL = "https://prj-909f54a5-de7-groupcardmaker.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "groupcardmaker-preview"
+database_id = "b3af8f76-f47b-4193-ac35-05f2e892da38"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "groupcardmaker-production"
+database_id = "1607b785-d5c8-4b0f-a306-3cfee104175c"

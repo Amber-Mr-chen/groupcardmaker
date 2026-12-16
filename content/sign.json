@@ -1,0 +1,40 @@
+{
+  "title": "Sign a Group Card | Groupcardmaker",
+  "description": "Use the signing link from your organizer to leave your name and a farewell message on a Groupcardmaker card.",
+  "h1": "Sign a Group Card",
+  "heroText": "Leave your name and a farewell message for your coworker. You don’t need to sign in.",
+  "ctas": [
+    {
+      "label": "Save my message",
+      "href": "/sign/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "message",
+      "title": "Write a note",
+      "body": "A specific thank-you can be enough: “Thanks for taking my first support shift with me.” Sign with the name your coworker will recognize."
+    },
+    {
+      "id": "invitation",
+      "title": "If you can’t sign",
+      "body": "You’ll need the original invitation from the organizer. If the card is closed or full, keep a copy of your message and ask them what to do next."
+    },
+    {
+      "id": "finish-signing",
+      "title": "Leave your farewell",
+      "body": "Add your note to the card."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Sign a Group Card",
+        "url": "https://site.example/sign/"
+      }
+    ]
+  }
+}

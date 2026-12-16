@@ -1,0 +1,10 @@
+import type { NativeRouteProps } from "./registry";
+import { HeroTool, Section, Faq } from "@/components/Layout";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { uiStringsFor } from "@/lib/ui-strings";
+import { ManageCardTool } from "./ManageCardTool";
+import { CopyBody } from "./CopyBody";
+export default function ManagePage({content,config}:NativeRouteProps){
+ const s=uiStringsFor(config.language);
+ return <><SiteHeader config={config}/><main id="main"><HeroTool title={content.h1}><ManageCardTool s={s}/></HeroTool><div className="manage-reading home-reading">{content.sections.map(section=><Section key={section.id} id={section.id==='tool'?'planning':section.id} title={section.title}><CopyBody text={section.body}/>{section.steps?.map((item,i)=><div className="copy-step" key={i}><h3>{item.title}</h3><CopyBody text={item.body}/></div>)}{section.items?.map((item,i)=><div className="copy-step" key={i}>{typeof item==='string'?<CopyBody text={item}/>:<><h3>{item.title}</h3><CopyBody text={item.body}/></>}</div>)}</Section>)}</div>{content.faq?.length?<Section title={s.faqTitle}><Faq items={content.faq}/></Section>:null}<div className="closing-link ss-lines"><a href="#tool">{s.reviewCard}</a></div></main><SiteFooter config={config}/></>;
+}

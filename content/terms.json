@@ -1,0 +1,51 @@
+{
+  "title": "Group Card Terms of Service | Groupcardmaker",
+  "description": "Read the terms for organizing and signing cards, sharing card links, buying a plan and using Groupcardmaker responsibly.",
+  "h1": "Terms of Service",
+  "heroText": "These terms apply when you create, sign, manage or view a card. Groupcardmaker is an independent site run by its owner, with no affiliation with any other card-making brand.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "your-card",
+      "title": "Your card and links",
+      "body": "Only add content you have the right to share; you keep ownership of what you write and allow us to store and display it to provide the card. Share the signing link with contributors and keep the management link to yourself, since it gives access to moderation and publishing."
+    },
+    {
+      "id": "paid-plans",
+      "title": "Paid plans",
+      "body": "The [pricing page](/pricing/) lists what each purchase includes. See [refunds and cancellation](/refunds/) before buying if you want to know how renewals or payment disputes are handled."
+    },
+    {
+      "id": "prohibited-conduct",
+      "title": "Misuse and termination",
+      "body": "Do not use a card to harass, impersonate or spam, post unlawful material, or try to access or alter someone else's card without permission. We may remove offending material or suspend or terminate access for violating these terms."
+    },
+    {
+      "id": "liability",
+      "title": "Disclaimer and liability",
+      "body": "To the extent permitted by law, the service is provided as is, without a guarantee of uninterrupted access, and we are not liable for indirect or consequential losses. Nothing in these terms limits liability or consumer rights that cannot lawfully be limited."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Terms of Service",
+            "item": "https://site.example/terms/"
+          }
+        ]
+      }
+    ]
+  }
+}

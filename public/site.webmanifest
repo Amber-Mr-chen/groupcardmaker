@@ -1,0 +1,16 @@
+{
+  "name": "Groupcardmaker",
+  "short_name": "Groupcardmaker",
+  "description": "Plan a group farewell card, invite coworkers to sign, and send one finished card with a separate recipient link.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ebaea5",
+  "theme_color": "#ebaea5",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

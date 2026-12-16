@@ -1,0 +1,40 @@
+{
+  "title": "View Your Group Card | Groupcardmaker",
+  "description": "Open the recipient link to read the farewell card your coworkers made for you on Groupcardmaker.",
+  "h1": "View Your Group Card",
+  "heroText": "Read the farewell notes your coworkers left for you. You don’t need an account to view the card.",
+  "ctas": [
+    {
+      "label": "View my card",
+      "href": "/card/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "open-card",
+      "title": "Find your card",
+      "body": "Open the full recipient link the organizer sent you. If the card doesn’t open, ask them to resend that link."
+    },
+    {
+      "id": "receipt",
+      "title": "Tell them you got it",
+      "body": "You can confirm you received the card if you want the organizer to know. You can read all the notes without confirming."
+    },
+    {
+      "id": "return-to-notes",
+      "title": "Read your farewell notes",
+      "body": "See what your coworkers wrote for you."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "View Your Group Card",
+        "url": "https://site.example/card/"
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Manage Your Group Card | Groupcardmaker",
+  "description": "Use your management link to review signatures, publish the farewell card and get the link to send your coworker.",
+  "h1": "Manage Your Group Card",
+  "heroText": "Review what coworkers wrote and publish the card when it’s ready to hand over.",
+  "ctas": [
+    {
+      "label": "Review my card",
+      "href": "/manage/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "review",
+      "title": "Review the messages",
+      "body": "Use the management link you saved when you made the card. Check names and leave out any notes you don’t want in the finished version."
+    },
+    {
+      "id": "publish",
+      "title": "Hand over the card",
+      "body": "Publishing fixes the approved messages in the finished card. Send the recipient their own link to [view the published card](/card/), not the link you use to manage it."
+    },
+    {
+      "id": "print",
+      "title": "Print a keepsake",
+      "body": "If your card includes printing, check the pages before you print. If you need printing or more room for signatures, you can upgrade this card; see [plan allowances](/pricing/)."
+    },
+    {
+      "id": "return-to-card",
+      "title": "Ready to review?",
+      "body": "Check the card before you send it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Manage Your Group Card",
+        "url": "https://site.example/manage/"
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "available": [
+    "/images/farewell-hands.png",
+    "/images/vision-manifest.json",
+    "/images/entities/cards.svg",
+    "/images/entities/signatures-per-card.svg",
+    "/images/entities/printable-cards.svg"
+  ],
+  "missing": []
+}

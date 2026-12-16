@@ -1,0 +1,66 @@
+{
+  "title": "Group Card Privacy Policy | Groupcardmaker",
+  "description": "See which details Groupcardmaker uses to run your card, who can see signed messages, and how to ask about your personal information.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy explains how Groupcardmaker handles information when you make, sign or open a group card, buy a plan or contact support.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "information-we-use",
+      "title": "Information we use",
+      "body": "The site uses the recipient name, expected group size and cover choice to prepare the card. Contributor names and messages are saved with the card, and a receipt confirmation is recorded only if the recipient chooses to confirm.",
+      "items": [
+        {
+          "title": "Orders",
+          "body": "The payment provider handles payment details. Order information is used to apply the purchase to your plan and resolve billing questions."
+        },
+        {
+          "title": "Support",
+          "body": "Your contact details and the information you include in a support message are used to respond to and handle your request."
+        }
+      ]
+    },
+    {
+      "id": "who-can-see-it",
+      "title": "Who can see it",
+      "body": "The management link lets the organizer review contributions before publishing. Anyone with the published recipient link can see the approved names and messages, so share it only with people you want to see the card."
+    },
+    {
+      "id": "your-requests",
+      "title": "Your privacy requests",
+      "body": "Use the [support form](/contact/) to ask for access, correction or deletion. Describe the information and your connection to the card; we may need to verify your request before acting on it."
+    },
+    {
+      "id": "browser-storage",
+      "title": "Browser storage",
+      "body": "See the [cookie policy](/cookies/) for browser storage and how to manage it."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Privacy Policy",
+            "item": "https://site.example/privacy/"
+          }
+        ]
+      }
+    ]
+  }
+}
