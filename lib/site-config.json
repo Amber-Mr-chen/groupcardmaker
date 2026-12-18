@@ -1451,6 +1451,8 @@
     }
   ],
   "footerNote": "Groupcardmaker is an independent site run by its owner. It is not affiliated with other similarly named group-card services.",
+  "attribution": false,
+  "contactEmail": "hello@groupcardmaker.online",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1459,6 +1461,11 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-BBBCL5HK3F"
-  }
+    "ga4": "G-BBBCL5HK3F",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "groupcardmaker.online"
+    }
+  },
+  "googleSiteVerification": "zNXXEi8x8LK-Z59_CZjokszZNst-5qbBQrjqDsDEnZ0"
 }
