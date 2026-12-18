@@ -32,9 +32,13 @@ body:has(.ac) .ss-header,
   display: block;
 }
 body:has(.ac) .ss-header-row {
+  width: 100%;
+  box-sizing: border-box;
   max-width: 1280px;
-  margin: auto;
-  padding: 18px 5%;
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 10px 0;
+  gap: 12px;
 }
 body:has(.ac) .brand {
   font: 700 23px DM;
@@ -351,8 +355,18 @@ body:has(.ac) .brand {
   outline: 3px solid #893626;
   outline-offset: 4px;
 }
-body:has(.ac) strong{overflow-wrap:anywhere;white-space:normal;min-width:0}
-body:has(.ac) .brand{min-width:0}
+body:has(.ac) .ss-header-row .brand strong {
+  white-space: nowrap;
+  flex: none;
+}
+#main.ac #tool .ss-fields > .ss-field {
+  grid-column: auto;
+  align-self: end;
+}
+@media (max-width: 900px) and (max-height: 740px) {
+  #main.ac .workspace .scene { order: 1; }
+  #main.ac .pitch > div, #main.ac .pitch em { font-size: 34px; }
+}
 @media(max-width:500px){body:has(.ac) .brand strong{font:700 17px DM}body:has(.ac) .ss-header-row{padding:10px 4%}#main.ac .scene{width:70%}#main.ac .ss-fields{grid-template-columns:1fr 1fr}#main.ac .ss-field-label{min-height:32px}#main.ac .ss-fields .ss-field{gap:0}#main.ac .picker button{padding:0}#main.ac .ss-tool-part{gap:9px}}
 @media (max-width: 900px) {
   #main.ac .workspace {
