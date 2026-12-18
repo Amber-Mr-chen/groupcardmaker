@@ -8,6 +8,9 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
+- 2026-12-18 · 未核实的名额及功能不得宣传；记录合规差异待核实，不自行修改政策。 — owner's words: "免费15人、100人、照片和AI等尚未核实，不得提前宣传。合规待核实事项包括 Cookie 政策与实际分析 Cookie 不一致、隐私页文件说明及退款入口差异，勿自行修改政策。" — why: 防止未验证承诺及未经授权的政策变动。 (from dijiang:turn_30d21f5465144ba7ae18)
+- 2026-12-18 · 免费完成全流程；未来先分开测试单卡价格，主推预付卡包而非订阅，不视为改价授权。 — owner's words: "商业化方向为免费完成全流程，未来先测单卡（$2.99/$3.99/$4.99 是实验候选，不并排展示），预付卡包替代主推订阅。" — why: 仅记录长期商业化方向。 (from dijiang:turn_30d21f5465144ba7ae18)
+- 2026-12-18 · 每次从最新内部版本同步，保留已验收设计和移动体验，减少操作但保留必要确认。 — owner's words: "每次变更均须以 ShipSite 最新内部版本同步，保留 A+C、首屏工具、对齐、移动体验；能默认即默认，有链接直达，避免重复选择和步骤，保留写入与隐私必要确认。" — why: 避免版本回退和重复操作。 (from dijiang:turn_30d21f5465144ba7ae18)
 - 2026-12-16 · 本网站设计以所提供分享页末尾的多人贺卡设计建议为参考：暖纸张编辑风与极简工具结合，米白底、衬线标题、清晰无衬线正文，暖纸/鼠尾草绿/深蓝三套克制主题；首页突出成品示例，手机留言单列、签名操作明显。仅作为设计参考，不据此批准价格、收费或新功能。参考链接 https://share.gemini.google/V0NCyThLfQP9；owner request orq_rbmyozgaka，待后续设计落实。 — owner's words: "网站的设计参考：https://share.gemini.google/V0NCyThLfQP9" — why: 当前尚无已完成规划可承接设计调整，保留参考供正在进行的调研及后续设计使用，避免重启完整规划。 (from dijiang:turn_55505fe3e7c94e50b67f)
 
 ## Never do

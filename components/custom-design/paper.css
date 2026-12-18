@@ -13,7 +13,7 @@ body:has(#main.ac){--paper:#fff9ef;--ink:#422d24;--muted:#715246;--accent:#ad382
 .ac .ss-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
 .ac .ss-fields>.ss-field{grid-column:auto}
 .ac .ss-field{display:grid;grid-template-columns:100%;min-width:0;gap:4px;font-size:14px;font-weight:700}
-.ac .ss-field :is(input,select,textarea){border:1px solid #bca290;border-radius:8px;min-width:0;width:100%;box-sizing:border-box;padding:8px;font:400 16px 'DM Sans',sans-serif;color:var(--ink);background:white;min-height:42px}
+.ac .ss-field :is(input,select,textarea){border:1px solid #927363;border-radius:8px;min-width:0;width:100%;box-sizing:border-box;padding:8px;font:400 16px 'DM Sans',sans-serif;color:var(--ink);background:white;min-height:42px}
 .ac .pickCover>.ss-field{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .ac .pickCover select{min-height:32px;font-size:14px;padding:4px}
 .ac .paperChoices,.ac .voices ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -42,12 +42,8 @@ body:has(#main.ac){--paper:#fff9ef;--ink:#422d24;--muted:#715246;--accent:#ad382
 .ac .memo:nth-child(even){background:#d5e3be;transform:rotate(7deg)}
 .ac .paperScene .memo{position:absolute;width:29%;font-size:3.55cqi;padding:3cqi 2cqi;left:3%;bottom:7%}
 .ac .paperScene .memo:last-of-type{left:auto;right:3%;bottom:12%}
-.ac .templates,.ac .voices{text-align:center;padding:64px 5%}
-.ac .templates{background:#fae9d7}
-.ac :is(.templates,.voices) h2{margin:0 0 22px;font-size:clamp(32px,4vw,52px)}
-.ac .templates .paperChoices{max-width:850px;margin:auto;gap:4%}
-.ac .templates button{flex-direction:column;padding:10% 0;gap:16px}
-.ac .templates .stationery{width:68%;transform:rotate(-4deg)}
+.ac .voices{text-align:center;padding:64px 5%}
+.ac .voices h2{margin:0 0 22px;font-size:clamp(32px,4vw,52px)}
 .ac .voices>div,.ac .voices ol{max-width:1060px;margin:40px auto 0;gap:28px}
 .ac .voices>div{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:80px}
 .ac .voices .memo:nth-child(3){background:#ffcfc0}
@@ -71,7 +67,7 @@ body:has(#main.ac){--paper:#fff9ef;--ink:#422d24;--muted:#715246;--accent:#ad382
 .ac .pickCover .stationery{width:22px}
 .ac .voices>div,.ac .voices ol{grid-template-columns:1fr}
 .ac .voices>div{padding:0 8%}
-.ac .templates,.ac .voices{padding-block:36px}
+.ac .voices{padding-block:36px}
 }
 @media(max-height:650px) and (max-width:900px){
 .ac .workspace{padding-top:8px}
