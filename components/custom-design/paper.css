@@ -88,3 +88,5 @@ body:has(.ac) .brand strong{white-space:nowrap;flex:none;font:600 clamp(17px,4vw
 .ac .ss-tool-part{gap:6px}
 .ac .ss-field{font-size:12px}
 }
+.ac .home-reading .ss-section > .ss-container:has(> .ss-body) { max-width:80ch; width:100%; justify-self:center; }
+.ac .home-reading .ss-section > .ss-container > .ss-body { width:100%; margin-inline:0; }
