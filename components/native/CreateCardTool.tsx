@@ -1,4 +1,5 @@
 "use client";
+import {track} from "@/lib/shipsite-events";
 import { useRef, useState } from "react";
 import { ToolFrame, Field, Fields, PrimaryAction } from "@/components/Layout";
 import {Paper,Covers,Voices} from '../custom-design/Paper';
@@ -18,7 +19,7 @@ export function CreateCardTool({s,title,intro}:{intro?:string,title:string,s:Rec
  {!locked&&!recipient&&<button type="button" className="try-card" data-shipsite-example onClick={()=>{setError("");setRecipient(s.exampleRecipient);setSize("6");setCover("sage");setState("idle")}}>{s.tryCard}</button>}
  {state==="working"&&<p role="status">{s.saving}</p>}
  </>}
- {result&&<div data-tool-output data-state="success" role="status"><h2>{s.ready}</h2><Field label={s.signingLink} htmlFor="field-signingLink"><input id="field-signingLink" readOnly value={result.signingUrl}/></Field><p>{s.shareWarning}</p><button className="ss-primary" onClick={async()=>{setError("");try{await navigator.clipboard.writeText(result.signingUrl);setCopied(true);}catch{setError(s.copyError);}}}>{copied?s.copied:s.copySigning}</button>{error&&<p role="alert">{error}</p>}<p><a href={result.managementUrl}>{s.openManagement}</a></p><p><strong>{s.managementWarning}</strong></p><a href="/contact/">Share feedback about making your card</a></div>}
+ {result&&<div data-tool-output data-state="success" role="status"><h2>{s.ready}</h2><Field label={s.signingLink} htmlFor="field-signingLink"><input id="field-signingLink" readOnly value={result.signingUrl}/></Field><p>{s.shareWarning}</p><button className="ss-primary" onClick={async()=>{setError("");try{await navigator.clipboard.writeText(result.signingUrl);setCopied(true);track("export",{format:"signing_link"});}catch{setError(s.copyError);}}}>{copied?s.copied:s.copySigning}</button>{error&&<p role="alert">{error}</p>}<p><a href={result.managementUrl}>{s.openManagement}</a></p><p><strong>{s.managementWarning}</strong></p><a href="/contact/">Share feedback about making your card</a></div>}
  </div>{!result&&<details className="ss-tool-more"><summary>{s.more}</summary><div className="ss-tool-part"><Field label={s.prompt} htmlFor="field-prompt"><textarea id="field-prompt" disabled={state==="working"||!!result} data-tool-input="prompt" value={prompt} maxLength={500} onChange={e=>setPrompt(e.target.value)}/></Field></div></details>}</ToolFrame></div></div>
  <Paper name={recipient} cover={cover}/></div>
  <Voices/></>;

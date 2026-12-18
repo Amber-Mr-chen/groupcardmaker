@@ -24,7 +24,13 @@ export async function cardsApi(request,env){
  }
  const saved=async result=>{await db.prepare('INSERT OR REPLACE INTO idempotency VALUES(?,?,?,?,?)').bind(scope,key,requestHash,JSON.stringify(result),Date.now()+86400000).run();return respond(result);};
  if(path==='/api/_site/contact'){
- if(!text(body.email,254)||!/^\S+@\S+\.\S+$/.test(body.email)||!text(body.subject,160)||!text(body.message,5000))return fail('invalid_input');await db.prepare('INSERT INTO shipsite_contact_messages(id,email,subject,message) VALUES(?,?,?,?)').bind(crypto.randomUUID(),body.email,body.subject,body.message).run();return saved({ok:true});}
+ if(!text(body.email,254)||!/^\S+@\S+\.\S+$/.test(body.email)||!text(body.subject,160)||!text(body.message,5000))return fail('invalid_input');
+ const {email,subject,message}=body;
+ const name=typeof body.name==='string'?body.name.trim().slice(0,160):'';
+ const id='msg_'+crypto.randomUUID().replaceAll('-','').slice(-16);
+ await db.prepare('INSERT INTO shipsite_contact_messages(id,email,subject,message,path,payload,created_at) VALUES(?,?,?,?,?,?,?)')
+   .bind(id,email,subject,message,'/contact/',JSON.stringify({name,email,subject,message}),new Date().toISOString()).run();
+ return saved({ok:true});}
  if(path==='/api/cards'){
  if(request.method!=='POST')return fail('method_not_allowed',405);
  if(!text(body.recipient,80)||!Number.isInteger(body.groupsize)||body.groupsize<1||body.groupsize>50||!['warm','sage','navy'].includes(body.cover)||!['free','team'].includes(body.funding)||typeof(body.prompt||'')!=='string'||(body.prompt||'').length>500)return fail('invalid_input');if(body.funding==='team')return fail('sign_in_required',401);
