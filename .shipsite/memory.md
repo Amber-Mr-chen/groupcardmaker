@@ -17,7 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-_(none yet)_
+- 2026-12-18 · 方案 C：Shipsite 平台产品建议，非本站开发指令。存量生成项目支持 GitHub 分支或提交差异审核导入、二进制资源、自定义组件保护、冲突提示、外部协作、预览确认后发布、继承和回滚。 — why: 外部验收设计需原样进入内部版本。 (from dijiang:turn_313de5662c084215b4a3)
 
 ## Lessons
 _(none yet)_
