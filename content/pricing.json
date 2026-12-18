@@ -78,17 +78,17 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Secure checkout. Cancel anytime."
+      "body": "Paid plans are coming soon. You can use the free plan today."
     }
   ],
   "faq": [
     {
-      "question": "When should I upgrade a card?",
-      "answer": "Upgrade when you expect more signatures than the free card can hold or when you need to print the finished card. You can upgrade the card you already started."
+      "question": "When will a card upgrade be useful?",
+      "answer": "Once paid plans launch, you’ll be able to upgrade a card you’ve already started if you expect more signatures than the free card can hold or need to print it."
     },
     {
-      "question": "What if I’ve used my Team allowance?",
-      "answer": "Check the next reset date when you [manage your card](/manage/). Unused cards don’t roll over. You can buy a Single Card upgrade for the current card, or use free digital delivery within its limits."
+      "question": "What will happen if I use my Team allowance?",
+      "answer": "Once Team launches, you’ll be able to check the next reset date when you [manage your card](/manage/). Unused cards won’t roll over. You’ll have the option to buy a Single Card upgrade for the current card or use free digital delivery within its limits."
     },
     {
       "question": "What happens when I cancel Team?",

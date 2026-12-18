@@ -1,11 +1,5 @@
-@font-face{font-family:Fraunces;src:url(/ac/fraunces600.woff2);font-weight:600;font-display:swap}
-@font-face{font-family:DM Sans;src:url(/ac/dm-sans400.woff2);font-display:swap}
-@font-face{font-family:DM Sans;src:url(/ac/dm-sans700.woff2);font-weight:700;font-display:swap}
 @font-face{font-family:Caveat;src:url(/ac/caveat600.woff2);font-weight:600;font-display:swap}
 body:has(#main.ac){--paper:#fff9ef;--ink:#422d24;--muted:#715246;--accent:#ad3828;--panel:#fae9d7;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
-body:has(.ac) .ss-header{background:var(--paper);border-color:#ecdccb;padding-block:0}
-body:has(.ac) .ss-header-row{width:100%;box-sizing:border-box;margin:0 auto;min-height:64px}
-body:has(.ac) .brand strong{white-space:nowrap;flex:none;font:600 clamp(17px,4vw,22px) Fraunces,serif}
 #main.ac{background:#fff9ef;color:#422d24;overflow:clip}
 .ac h2,.ac h3,.ac .headline{font-family:Fraunces,serif;font-weight:600}
 .ac .workspace{width:100%;max-width:1370px;padding:48px 5%;margin:auto;display:grid;grid-template-columns:44% 54%;column-gap:2%;align-items:center;box-sizing:border-box}
