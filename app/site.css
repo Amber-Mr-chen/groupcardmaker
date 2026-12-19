@@ -46,7 +46,8 @@ main:not(.ac) .home-reading .ss-section > .ss-container > .ss-body,
 .paper-footer .footer-links{display:flex;flex-direction:column;align-items:flex-start;gap:var(--ss-related)}
 .paper-footer .footer-group button{display:none}
 .paper-footer .ss-footer-small{border-top:1px solid #d9bfa9;padding-block-start:var(--ss-group)}
-:is(.paper-footer,main) a[href="mailto:hello@groupcardmaker.online"]{overflow-wrap:anywhere}
+.paper-footer a[href="mailto:hello@groupcardmaker.online"],
+main a[href^="mailto:"]{overflow-wrap:anywhere}
 @media(max-width:700px){
  .paper-footer .ss-footer-columns{display:flex;flex-direction:column;gap:0}
  .paper-footer .footer-brand{padding-block-end:var(--ss-group)}
