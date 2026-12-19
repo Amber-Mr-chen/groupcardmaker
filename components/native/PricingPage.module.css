@@ -58,7 +58,7 @@
 }
 .card li { display: flex; align-items: baseline; gap: 10px; }
 .card li svg { flex: none; align-self: flex-start; margin-top: 3px; }
-.card a, .soon {
+.card a {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -66,7 +66,7 @@
   border-radius: 12px;
   font-weight: 700;
 }
-.soon { background: #fae9d7; color: #775040; }
+.card a[aria-disabled="true"] { background: #fae9d7; color: #775040; cursor: not-allowed; }
 .card a { background: #ad3828; color: white; text-decoration: none; gap: 8px; }
 .card a:hover { background: var(--hover); }
 .tax { margin: 20px auto 0; font-size: 14px; line-height: 20px; color: var(--muted); }
@@ -79,7 +79,7 @@
   .card { display: grid; grid-template-columns: auto 1fr; padding: 16px 18px; min-height: 0; font-size: 14px; line-height: 18px; }
   .art { width: 56px; height: 50px; top: 12px; right: 12px; }
   .card h2 { font-size: 22px; line-height: 26px; padding: 0; }
-  .soon { grid-area: 1 / 2; justify-self: start; align-self: center; margin: 0 46px 0 7px; font-size: 11px; line-height: 14px; min-height: 0; padding: 3px 7px; text-align: center; }
+  .card > .month, .card > .year { grid-column: 1 / -1; }
   .price, .billing, .card ul, .card a { grid-column: 1 / -1; }
   .price { font-size: 31px; line-height: 35px; margin-top: 6px; }
   .detail { display: none; }
