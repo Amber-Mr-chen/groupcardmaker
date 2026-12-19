@@ -3,6 +3,7 @@ import { Section, Faq } from '@/components/Layout';
 import { SiteHeader, SiteFooter } from '@/components/site/SiteChrome';
 import { uiStringsFor } from '@/lib/ui-strings';
 import { CopyBody } from './CopyBody';
+import { Checkout } from './Checkout';
 import styles from './PricingPage.module.css';
 
 const illustrations = [
@@ -73,7 +74,11 @@ function Offers({ content, config }: NativeRouteProps) {
           </div>
         </div> : <p className={styles.detail}>{i === 0 ? 'For a quick group greeting. No sign-in required.' : 'For a larger group and a printed keepsake. Pay once.'}</p>}
         <ul>{benefits[i].map(text => <li key={text}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M2 8l4 4 8-9" stroke="#ad3828" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg>{text}</li>)}</ul>
-        {i === 0 ? <a href="/#tool">{content.ctas?.[0]?.label} <span aria-hidden="true">→</span></a> : <span className={styles.soon}>{s.comingSoon}</span>}
+        {i === 0 ? <a href="/#tool">{content.ctas?.[0]?.label} <span aria-hidden="true">→</span></a> : i === 1 ?
+          <Checkout tier="single" label="Get Single Card — $4.99 once"/> : <>
+          <Checkout tier="team" label="Get Team — $22.45 monthly"/>
+          <Checkout tier="team-annual" label="Get Team — $224.50 yearly"/>
+        </>}
       </article>)}
     </div>
     <p className={styles.tax}>Prices in USD. Any applicable tax will be shown at checkout.</p>
