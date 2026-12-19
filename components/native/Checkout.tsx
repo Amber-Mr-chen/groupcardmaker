@@ -4,7 +4,7 @@ import styles from './PricingPage.module.css';
 
 let availability: Promise<boolean> | undefined;
 export function Checkout({ tier, label }: {tier: 'single' | 'team' | 'team-annual'; label: string}) {
-  const [ready, setReady] = useState<boolean>();
+  const [ready, setReady] = useState(false);
   useEffect(() => {
     availability ??= fetch('/api/pay/status', {cache: 'no-store'})
       .then(async res => {
@@ -16,8 +16,7 @@ export function Checkout({ tier, label }: {tier: 'single' | 'team' | 'team-annua
   }, []);
   const period = tier === 'single' ? undefined : tier === 'team' ? styles.month : styles.year;
   return <div className={[styles.checkout, period].filter(Boolean).join(" ")}>
-    {ready === false ? <span className={styles.soon}>Payments unavailable</span> :
-      <a href={`/api/pay/checkout?plan=${tier}`} data-shipsite-checkout="true" data-product={tier}
-        aria-disabled={!ready} onClick={event => { if (!ready) event.preventDefault(); }}>{label}</a>}
+    {!ready ? <span data-shipsite-checkout="true" data-product={tier} aria-disabled="true" className={styles.soon}>Coming soon</span> :
+      <a href={`/api/pay/checkout?plan=${tier}`} data-shipsite-checkout="true" data-product={tier}>{label}</a>}
   </div>;
 }
