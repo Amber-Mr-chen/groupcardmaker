@@ -12,6 +12,6 @@ export function Checkout({team}: {team: boolean}) {
       .catch(() => setReady(false));
     return () => controller.abort();
   }, []);
-  const link = (id:string, label:string) => <a href={`/api/pay/checkout?plan=${id}`} data-shipsite-checkout="true" data-product={id} aria-disabled={!ready} onClick={event => { if (!ready) event.preventDefault(); }}>{ready ? label : 'Checkout unavailable'}</a>;
+  const link = (id:string, label:string) => <a href={ready ? `/api/pay/checkout?plan=${id}` : undefined} data-shipsite-checkout="true" data-product={id} aria-disabled={!ready}>{ready ? label : 'Checkout coming soon'}</a>;
   return team ? <><div className={styles.month}>{link('team','Get Team monthly')}</div><div className={styles.year}>{link('team-annual','Get Team annually')}</div></> : link('single','Get Single Card');
 }
