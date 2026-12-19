@@ -8,6 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
+- 2026-12-19 · 页脚与联系渠道方案待审，另获开工授权后从最新内部版本单独制作预览，等站主审批后才可发布。 — owner's words: "方案：全站页脚移除独立运营声明，Terms 保留。沿用暖纸风格，桌面品牌 GroupCardMaker、One card. Everyone’s wishes. 和可见可点击 hello@groupcardmaker.online，保留三组全部导航，手机三组可展开折叠、邮箱常显，动态年份版权行。联系表单前、退款政策、隐私请求段落加同一 mailto 邮箱和表单双渠道，不改政策实质或承诺时效。只公开上述邮箱，不披露转发目的地。不动 B 版定价、首页工具、业务、支付登录和 UI 锁。" — why: 统一公开联系方式，保护已验收内容和政策承诺。 (from dijiang:turn_6f44b1c6eebc4f0a8af1)
 - 2026-12-18 · 已验收及后续共同更新项受保护，含共享组件和样式间接影响。先在 Studio 留完整待审提案，站主侧 Hermes 复核且双方一致后方可实施或上线。保护 ver_47a3ae85-d58 所列项目，允许只读分析。 — owner's words: "能不能以后咱们这边优化或更新的地方直接锁死，不让shipsite随意修改，因为他那边的方案计划可能和咱们这边不一样，怕会把优化好的地方改的乱七八糟，如果shipsite那边真想改什么东西再和你沟通商量，你们共同讨论敲定方案，这样比较好”。这里的你指站主侧 Hermes。今后涉及双方已验收或后续共同更新的界面、文案、交互和业务规则，含共享组件和样式间接影响，先在 Studio 留下待审提案，列依据、范围、备选、风险、验收和回退方案，等 Hermes 复核和双方达成一致后再实施。未经确认不改动或上线受保护项。不影响只读调研、监测和SEO分析。保护 ver_47a3ae85-d58 暖纸首页首屏工具、定价B三卡和仅 Team 内月年切换、免费入口及套餐权益。" — why: 防止未经双方确认的变更覆盖已验收优化。 (from dijiang:turn_70454fbb2eaf4e62a65d)
 - 2026-12-18 · 未核实的名额及功能不得宣传；记录合规差异待核实，不自行修改政策。 — owner's words: "免费15人、100人、照片和AI等尚未核实，不得提前宣传。合规待核实事项包括 Cookie 政策与实际分析 Cookie 不一致、隐私页文件说明及退款入口差异，勿自行修改政策。" — why: 防止未验证承诺及未经授权的政策变动。 (from dijiang:turn_30d21f5465144ba7ae18)
 - 2026-12-18 · 免费完成全流程；未来先分开测试单卡价格，主推预付卡包而非订阅，不视为改价授权。 — owner's words: "商业化方向为免费完成全流程，未来先测单卡（$2.99/$3.99/$4.99 是实验候选，不并排展示），预付卡包替代主推订阅。" — why: 仅记录长期商业化方向。 (from dijiang:turn_30d21f5465144ba7ae18)
@@ -21,6 +22,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-19 · QA keeps finding: commerce:site-payment-redirect: Preview /api/pay/status reports keysBound=false. Trace worker.mjs and imports to /api/pay/checkout and /api/pay/status. Both must use Waffo with PAYMENT_TEST_MERCHANT_ID  — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_75ec7908-564-infra-qa)
 - 2026-12-18 · 方案 C：Shipsite 平台产品建议，非本站开发指令。存量生成项目支持 GitHub 分支或提交差异审核导入、二进制资源、自定义组件保护、冲突提示、外部协作、预览确认后发布、继承和回滚。 — why: 外部验收设计需原样进入内部版本。 (from dijiang:turn_313de5662c084215b4a3)
 
 ## Lessons

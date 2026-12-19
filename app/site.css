@@ -40,3 +40,19 @@ main:not(.ac) .home-reading .ss-section > .ss-container > .ss-body,
 .pricing-page .ss-scroll{overflow-x:auto;min-width:0;max-width:100%}
 .pricing-page .ss-scroll:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 .pricing-page th[scope=row]{white-space:nowrap}
+.paper-footer.ss-footer{background:#fae9d7;color:#422d24;font-family:'DM Sans',sans-serif;--text-muted:#715246}
+.paper-footer .footer-brand strong{font:600 var(--step-1) Fraunces,serif}
+.paper-footer .footer-brand a{color:#953322;text-decoration:underline;text-underline-offset:.2em}
+.paper-footer .footer-links{display:flex;flex-direction:column;align-items:flex-start;gap:var(--ss-related)}
+.paper-footer .footer-group button{display:none}
+.paper-footer .ss-footer-small{border-top:1px solid #d9bfa9;padding-block-start:var(--ss-group)}
+.paper-footer a[href="mailto:hello@groupcardmaker.online"],
+main a[href^="mailto:"]{overflow-wrap:anywhere}
+@media(max-width:700px){
+ .paper-footer .ss-footer-columns{display:flex;flex-direction:column;gap:0}
+ .paper-footer .footer-brand{padding-block-end:var(--ss-group)}
+ .paper-footer .footer-group{align-items:stretch;border-top:1px solid #d9bfa9;gap:0}
+ .paper-footer .footer-group h2>span,.paper-footer h2:has(button[aria-expanded=false])+.footer-links{display:none}
+ .paper-footer .footer-group button{display:flex;justify-content:space-between;inline-size:100%;padding:var(--ss-related) 0;font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ .paper-footer .footer-links{padding-block-end:var(--ss-related)}
+}
