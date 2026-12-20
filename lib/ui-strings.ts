@@ -27,8 +27,16 @@ const primary = {
 
  manageError: "The action could not be completed. Check your link and try again. Your card has not been cleared.", loading: "Loading…", reviewCard: "Review my card", cardStatus: "Card status", receiptYes: "Recipient confirmed receipt", receiptNo: "Receipt not confirmed", confirmManage: "I confirm the selected action. Publishing freezes the messages; deleting cannot be undone.", removeMessage: "Remove message", closeCard: "Close signing", publishCard: "Publish card", rotateSigning: "Replace signing link", deleteCard: "Delete card", generatedLink: "New sharing link", open: "Open for signatures", closed: "Signing closed", published: "Published",
 
- skip: "Skip to content", menu: "Menu", createTitle: "Create your group card", groupSize: "Expected signatures", recipientHint: "Who is the card for?", needRecipient: "Add a recipient name", plus: "Personal", expected: "expected signatures", saving: "Saving your card…", shareWarning: "Anyone with this link can sign and forward it to others.", copySigning: "Copy signing link", openManagement: "Open card management", managementWarning: "Keep your management link private. It gives control over this card.", copyError: "Could not copy. Select the link and copy it manually.", more: "More options",
+ skip: "Skip to content", menu: "Menu", createTitle: "Create your group card", groupSize: "Expected signatures", recipientHint: "Who is the card for?", needRecipient: "Add a recipient name", plus: "Personal", expected: "expected signatures", saving: "Saving your card…", shareWarning: "Anyone with this link can sign and forward it to others.", copySigning: "Copy signing link", openManagement: "Open card management", managementWarning: "Save your private management link before you leave. Never share it. Anyone with it can control this card.", copyError: "Could not copy. Select the link and copy it manually.", more: "More options",
 
+  activeCard: "You can have only one unpublished free card at a time. Use the private management link you saved to open your existing card on the management page:",
+  publishFirst: "When you’re ready, publish that card before creating another.",
+  createRate: "Too many card requests. Please wait and try again later.",
+  createInvalid: "Check the recipient name, expected signatures (1–50), cover and optional prompt (up to 500 characters), then submit again.",
+  createNetwork: "We lost contact with the card service. Your card may already exist. Check your connection, then try again on this page without changing your details.",
+  copyPrivate: "Copy private management link",
+  privateCopied: "Private link copied. Save it somewhere safe, not in the group chat.",
+  privateCopyError: "To copy manually, right-click or press and hold Open card management and choose Copy link.",
   signRequired: "Add the signing link, your name and a message.",
   signFailed: "Your message was not saved. Check the signing link or ask the organiser whether the card is still open. Your message is still here.",
   signSaved: "Your message is on the card",
@@ -41,7 +49,7 @@ const primary = {
   signSave: "Add my message",
   signSaving: "Saving your message…",
   faqTitle: "Frequently asked questions",
-  exampleRecipient:"Maya", tryCard:"Try a fictional farewell for Maya", recipient: "Recipient name", groupsize: "Expected signatures", cover: "Cover", prompt: "Message prompt", warm: "Warm", sage: "Sage", navy: "Navy", create: "Create my card", addRecipient: "Add a recipient name", creating: "Creating your card…", invalidSize: "Enter a whole number from 1 to 50.", createError: "Your card could not be created. Please try again.", signingLink: "Signing link", managementLink: "Management link", copy: "Copy", copied: "Copied", free: "Free", personal: "Personal", pro: "Pro", sample: "Sample card", for: "For", sampleMessage: "Thank you for everything. Wishing you all the best!", example: "Fictional example", moreOptions: "More options", linkHint: "Anyone with the signing link can add a message. Keep the management link private.", ready: "Your shared card is ready", signatureLimit: "signatures", management: "Manage card",
+  exampleRecipient:"Maya", tryCard:"Try a fictional farewell for Maya", recipient: "Recipient name", groupsize: "Expected signatures", cover: "Cover", prompt: "Message prompt", warm: "Warm", sage: "Sage", navy: "Navy", create: "Create my card", addRecipient: "Add a recipient name", creating: "Creating your card…", invalidSize: "Enter a whole number from 1 to 50.", createError: "The card service could not confirm both links. Try again later on this page without changing your details.", signingLink: "Signing link", managementLink: "Management link", copy: "Copy", copied: "Copied", free: "Free", personal: "Personal", pro: "Pro", sample: "Sample card", for: "For", sampleMessage: "Thank you for everything. Wishing you all the best!", example: "Fictional example", moreOptions: "More options", linkHint: "Anyone with the signing link can add a message. Keep the management link private.", ready: "Your shared card is ready", signatureLimit: "signatures", management: "Manage card",
   // toolStart: "Start",
   // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
 } satisfies Record<string, string>;
