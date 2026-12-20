@@ -1,19 +1,19 @@
 {
-  "title": "Group Card Refunds and Cancellation | Groupcardmaker",
+  "title": "Group Card Refunds and Cancellation | GroupCardMaker",
   "description": "Understand the difference between cancelling Team and asking for a refund, and find the right form for a purchase issue.",
   "h1": "Refunds and Cancellation",
-  "heroText": "Use this refund policy to find the right next step for a Groupcardmaker purchase.",
+  "heroText": "Use this refund policy to find the right next step for a GroupCardMaker purchase.",
   "ctas": [],
   "sections": [
     {
       "id": "stop-a-renewal",
       "title": "Stop a renewal",
-      "body": "Single Card is a one-time purchase. To stop your next Team renewal, use the [support form](/contact/) before your next billing date and include your order reference."
+      "body": "Single Card is a one-time purchase. Under the [current cancellation terms](/refund/), cancelling a subscription stops future charges. Access continues through the paid period."
     },
     {
       "id": "refund-review",
       "title": "Refunds on past charges",
-      "body": "Cancellation does not itself refund a past charge. If you were charged twice or couldn’t use what you bought, see [how to request a refund](/refund/). Email [hello@groupcardmaker.online](mailto:hello@groupcardmaker.online) or use the [contact form](/contact/)."
+      "body": "Within 14 days of a charge, you can request a full refund for an unused paid allowance. Used periods or allowances are not refunded unless required by law. If our fault prevents a paid feature from working, ask for a proportional refund. See the [full refund policy](/refund/). Email [hello@groupcardmaker.online](mailto:hello@groupcardmaker.online) or use the [contact form](/contact/)."
     },
     {
       "id": "consumer-rights",

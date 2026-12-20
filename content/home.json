@@ -1,6 +1,6 @@
 {
-  "title": "Free Online Group Card Maker | Groupcardmaker",
-  "description": "Make a free group farewell card with Groupcardmaker. See what fits your group before inviting coworkers, then send one finished card.",
+  "title": "Free Online Group Card Maker | GroupCardMaker",
+  "description": "Make a free group farewell card with GroupCardMaker. See what fits your group before inviting coworkers, then send one finished card.",
   "h1": "Online Group Card Maker",
   "heroText": "Create a free farewell card for up to 8 people to sign. No account needed.",
   "ctas": [
@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "Who’s signing?",
-      "body": "Enter the recipient’s name as you’d write it on the envelope. Count everyone who wants to leave a message, including yourself. A free card holds up to 8 signatures. Choose a cover and add an optional prompt to help people get started."
+      "body": "Count yourself if you’ll leave a note. Free cards hold up to 8 signatures, with one unpublished card at a time."
     },
     {
       "id": "how-it-works",
@@ -54,11 +54,11 @@
     {
       "id": "delivery-and-limits",
       "title": "Hand over the finished card",
-      "body": "When the last note is in, check the card once more before you publish. The version you send is fixed, so make any changes while you can still review the messages.",
+      "body": "Publish with at least one note to fix the final version and free your slot. Closing signing alone doesn’t free it. Review all messages before publishing.",
       "items": [
         {
           "title": "Send the reading link",
-          "body": "Share the [recipient link](/card/) directly with the person leaving. They can open the finished card without seeing your management controls."
+          "body": "Save and share the [recipient link](/card/) directly with the person leaving. They can open the finished card without seeing your management controls."
         },
         {
           "title": "Keep the notes together",
@@ -99,7 +99,7 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Groupcardmaker",
+        "name": "GroupCardMaker",
         "url": "https://site.example/",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Web browser",
@@ -130,7 +130,7 @@
           },
           {
             "@type": "Question",
-            "name": "Does Groupcardmaker send the card at a scheduled time?",
+            "name": "Does GroupCardMaker send the card at a scheduled time?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No. Pick a time you can send it yourself, or arrange for a coworker to hand over the printed copy."
