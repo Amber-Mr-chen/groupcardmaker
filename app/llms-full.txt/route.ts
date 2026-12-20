@@ -18,6 +18,11 @@ export async function GET(): Promise<Response> {
     const lines: string[] = [`# ${inline(content.h1 || content.title || route.title)}`, "", `Source: ${absoluteSiteUrl(route.path)}`, ""];
     if (inline(content.heroText)) lines.push(inline(content.heroText), "");
     for (const section of content.sections ?? []) {
+      // Plan buttons reflect runtime availability. Static price lists omit their state.
+      if (route.contentKey === "pricing" && section.id === "plans") {
+        lines.push(`See [current plan details and availability](${absoluteSiteUrl(route.path)}).`, "");
+        continue;
+      }
       if (inline(section.title)) lines.push(`## ${inline(section.title)}`, "");
       if (inline(section.body)) lines.push(inline(section.body), "");
       for (const item of section.items ?? []) lines.push(`- ${inline(item.title)}${inline(item.body) ? `: ${inline(item.body)}` : ""}`);

@@ -22,7 +22,12 @@ export async function GET(): Promise<Response> {
     // Mirrors the meta-description precedence in PageRenderer, so the answer
     // engine sees the same one-liner a search snippet would.
     const description = inline(content.description || route.description || content.heroText || content.h1).slice(0, 300);
-    return `- [${title}](${absoluteSiteUrl(route.path)})${description ? `: ${description}` : ""}`;
+    const url = absoluteSiteUrl(route.path);
+    const entry = route.contentKey === "home" || route.contentKey === "pricing" ? content.faq?.[0] : undefined;
+    return {
+      link: `- [${title}](${url})${description ? `: ${description}` : ""}`,
+      answers: entry ? [`- [${inline(entry.question)}](${url}) ${inline(entry.answer)}`] : [],
+    };
   }));
   const zh = (siteConfig.language || "").toLowerCase().startsWith("zh");
   const body = [
@@ -32,7 +37,11 @@ export async function GET(): Promise<Response> {
     "",
     zh ? "## 页面" : "## Pages",
     "",
-    ...pages,
+    ...pages.map((page) => page.link),
+    "",
+    zh ? "## 常见问题" : "## FAQ",
+    "",
+    ...pages.flatMap((page) => page.answers),
     "",
     zh ? "## 可选" : "## Optional",
     "",
