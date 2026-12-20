@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import { readFileSync } from 'node:fs';
+import {configuration, saveOrder, settle, tiers} from '../backend/orders.mjs';
+for(const tier of Object.keys(tiers)) test(`verify delayed payment once: ${tier}`, async()=>{
+ const sql=new DatabaseSync(':memory:');
+ sql.exec(readFileSync(new URL('../migrations/0009_checkout.sql',import.meta.url),'utf8'));
+ const db={prepare:q=>({bind:(...args)=>({run:()=>({meta:sql.prepare(q).run(...args)})})}),batch:stmts=>stmts.map(s=>s.run())};
+ const config=configuration({SHIPSITE_ENVIRONMENT:'preview',SHIPSITE_PROJECT_ID:'project',WAFFO_STORE_ID:'store'});
+ const id=await saveOrder(db,config,'buyer',tier,'product');
+ sql.prepare('UPDATE checkout_orders SET provider_order=? WHERE id=?').run('provider',id);
+ const order=sql.prepare('SELECT * FROM checkout_orders').get();
+ const paid={...order,status:'paid',discount:0,refunded:0,paid_at:Date.now(),paid_until:Date.now()+86400000};
+ for(const conflict of [{status:'pending'},{discount:1},{refunded:1},{project:'other'},{mode:'live'},{store:'other'},{provider_order:'other'},{product:'other'},{cents:1},{currency:'GBP'}]) assert.equal(await settle(db,config,'buyer',order,{...paid,...conflict}),false);
+ assert.equal(await settle(db,config,'other',order,paid),false);
+ assert.equal(await settle(db,config,'buyer',order,paid),true);
+ assert.equal(await settle(db,config,'buyer',order,paid),false);
+ assert.equal(sql.prepare('SELECT count(*) n FROM checkout_events').get().n,1);
+ sql.close();
+});
