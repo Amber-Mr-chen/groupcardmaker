@@ -14,7 +14,7 @@ export function Checkout({plan, children}: {plan:string; children:ReactNode}) {
     void status.then(setReady);
   }, []);
   return <a data-shipsite-checkout data-product={plan} aria-disabled={!ready}
-    href={ready === false ? undefined : `/api/pay/checkout?plan=${plan}`}
+    href={ready ? `/api/pay/checkout?plan=${plan}` : undefined}
     onClick={event => {if (!ready) event.preventDefault();}}>
     {ready === false ? 'Checkout unavailable' : children}
   </a>;
