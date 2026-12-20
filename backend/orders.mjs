@@ -6,12 +6,33 @@ export const tiers = {
 
 export function configuration(env) {
   const live = env.SHIPSITE_ENVIRONMENT === 'production';
-  const prefix = live ? 'PAYMENT_' : 'PAYMENT_TEST_';
+  const merchantId = (live ? env.PAYMENT_MERCHANT_ID : env.PAYMENT_TEST_MERCHANT_ID)?.trim();
+  const privateKey = (live ? env.PAYMENT_PRIVATE_KEY : env.PAYMENT_TEST_PRIVATE_KEY)?.replace(/\\n/g,'\n').trim();
+  const products = {};
+  // Only provision verified project/store products in the corresponding environment.
+  for (const tier of Object.keys(tiers)) {
+    const id = env['WAFFO_PRODUCT_' + tier.toUpperCase().replaceAll('-', '_')]?.trim();
+    if (id) products[tier] = id;
+  }
+  const keysBound = Boolean(merchantId && privateKey);
   return {
     mode: live ? 'live' : 'test', project: env.SHIPSITE_PROJECT_ID,
-    store: env.WAFFO_STORE_ID, merchantId: env[prefix+'MERCHANT_ID'],
-    privateKey: env[prefix+'PRIVATE_KEY']?.replace(/\\n/g,'\n').trim()
+    store: env.WAFFO_STORE_ID, merchantId, privateKey, products, keysBound,
+    // Credentials alone cannot enable sales before verified fulfillment is connected.
+    ready: false
   };
+}
+
+export function checkoutSelection(config, url) {
+  const tier = url.searchParams.get('plan');
+  if (!Object.hasOwn(tiers,tier) || url.searchParams.getAll('plan').length !== 1) throw Error('unknown_plan');
+  const {period, cents} = tiers[tier];
+  for (const name of ['period','interval']) {
+    if (url.searchParams.getAll(name).some(value => value !== period)) throw Error('wrong_interval');
+  }
+  const product = config.products[tier];
+  if (!product) throw Error('missing_price');
+  return {tier, period, cents, product};
 }
 
 export async function saveOrder(db, config, buyer, tier, product) {
