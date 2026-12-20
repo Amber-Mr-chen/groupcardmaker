@@ -18,6 +18,7 @@ export async function GET(): Promise<Response> {
     const lines: string[] = [`# ${inline(content.h1 || content.title || route.title)}`, "", `Source: ${absoluteSiteUrl(route.path)}`, ""];
     if (inline(content.heroText)) lines.push(inline(content.heroText), "");
     for (const section of content.sections ?? []) {
+      if (section.id === "plans") lines.push("Check the pricing page for current availability. A listed price does not mean checkout is open.", "");
       if (inline(section.title)) lines.push(`## ${inline(section.title)}`, "");
       if (inline(section.body)) lines.push(inline(section.body), "");
       for (const item of section.items ?? []) lines.push(`- ${inline(item.title)}${inline(item.body) ? `: ${inline(item.body)}` : ""}`);

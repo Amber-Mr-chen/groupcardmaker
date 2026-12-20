@@ -83,6 +83,14 @@
   ],
   "faq": [
     {
+      "question": "What does the free card include?",
+      "answer": "One card with up to 8 signatures and online delivery only. A PDF download is not included."
+    },
+    {
+      "question": "Do I need to share my management link?",
+      "answer": "No. Keep it private. Contributors use the signing link, and the recipient opens the finished card with a separate reading link."
+    },
+    {
       "question": "When will a card upgrade be useful?",
       "answer": "Once paid plans launch, you’ll be able to upgrade a card you’ve already started if you expect more signatures than the free card can hold or need to print it."
     },

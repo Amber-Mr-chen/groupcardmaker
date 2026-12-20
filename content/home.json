@@ -78,6 +78,14 @@
   ],
   "faq": [
     {
+      "question": "How many people can sign a free card?",
+      "answer": "A free card holds up to 8 signatures. You share the finished card online."
+    },
+    {
+      "question": "Which card link should I share?",
+      "answer": "Keep the management link private. Send the signing link to contributors, then give the recipient the separate reading link after you publish."
+    },
+    {
       "question": "Do coworkers need an account to sign?",
       "answer": "No. They follow the invitation and add their name and message without signing in."
     },
