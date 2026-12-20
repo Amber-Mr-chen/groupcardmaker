@@ -1,8 +1,8 @@
 {
-  "title": "Manage Your Group Card | Groupcardmaker",
+  "title": "Manage Your Group Card | GroupCardMaker",
   "description": "Use your management link to review signatures, publish the farewell card and get the link to send your coworker.",
   "h1": "Manage Your Group Card",
-  "heroText": "Review what coworkers wrote and publish the card when it’s ready to hand over.",
+  "heroText": "Use your original private management link. Publishing requires at least one message and lets you start another free card.",
   "ctas": [
     {
       "label": "Review my card",

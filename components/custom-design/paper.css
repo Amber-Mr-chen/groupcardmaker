@@ -45,7 +45,7 @@ body:has(#main.ac){--paper:#fff9ef;--ink:#422d24;--muted:#715246;--accent:#ad382
 .ac .voices{text-align:center;padding:64px 5%}
 .ac .voices h2{margin:0 0 22px;font-size:clamp(32px,4vw,52px)}
 .ac .voices>div,.ac .voices ol{max-width:1060px;margin:40px auto 0;gap:28px}
-.ac .voices>div{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:80px}
+.ac .voices>div{display:grid;grid-template-columns:repeat(2,1fr);margin-bottom:80px}
 .ac .voices .memo:nth-child(3){background:#ffcfc0}
 .ac .voices .memo:nth-child(4){background:#cedfee}
 .ac .voices ol{list-style-position:inside;padding:0}

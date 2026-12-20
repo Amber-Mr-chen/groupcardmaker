@@ -1,8 +1,8 @@
 {
-  "title": "Sign a Group Card | Groupcardmaker",
-  "description": "Use the signing link from your organizer to leave your name and a farewell message on a Groupcardmaker card.",
+  "title": "Sign a Group Card | GroupCardMaker",
+  "description": "Use the signing link from your organizer to leave your name and a farewell message on a GroupCardMaker card.",
   "h1": "Sign a Group Card",
-  "heroText": "Leave your name and a farewell message for your coworker. You don’t need to sign in.",
+  "heroText": "Open the signing link to check the recipient and whether the card is still accepting messages. No account needed.",
   "ctas": [
     {
       "label": "Save my message",
