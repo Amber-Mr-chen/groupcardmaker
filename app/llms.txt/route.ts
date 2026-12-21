@@ -22,7 +22,11 @@ export async function GET(): Promise<Response> {
     // Mirrors the meta-description precedence in PageRenderer, so the answer
     // engine sees the same one-liner a search snippet would.
     const description = inline(content.description || route.description || content.heroText || content.h1).slice(0, 300);
-    return `- [${title}](${absoluteSiteUrl(route.path)})${description ? `: ${description}` : ""}`;
+    const link = `- [${title}](${absoluteSiteUrl(route.path)})${description ? `: ${description}` : ""}`;
+    const faq = (content.faq ?? []).map(({ question, answer }) =>
+      `  - ${inline(question)} ${inline(answer.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"))}`
+    );
+    return [link, ...faq].join("\n");
   }));
   const zh = (siteConfig.language || "").toLowerCase().startsWith("zh");
   const body = [

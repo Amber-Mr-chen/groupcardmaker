@@ -18,6 +18,9 @@ export async function GET(): Promise<Response> {
     const lines: string[] = [`# ${inline(content.h1 || content.title || route.title)}`, "", `Source: ${absoluteSiteUrl(route.path)}`, ""];
     if (inline(content.heroText)) lines.push(inline(content.heroText), "");
     for (const section of content.sections ?? []) {
+      // The pricing hero and FAQ describe what is available today. The
+      // comparison and plan cards also show prices for future offers.
+      if (route.contentKey === "pricing" && (section.id === "plans" || section.id === "comparison")) continue;
       if (inline(section.title)) lines.push(`## ${inline(section.title)}`, "");
       if (inline(section.body)) lines.push(inline(section.body), "");
       for (const item of section.items ?? []) lines.push(`- ${inline(item.title)}${inline(item.body) ? `: ${inline(item.body)}` : ""}`);

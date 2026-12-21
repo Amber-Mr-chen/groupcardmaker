@@ -78,6 +78,14 @@
   ],
   "faq": [
     {
+      "question": "How many people can sign a free group card?",
+      "answer": "A free GroupCardMaker card holds up to 8 signatures. If you want to add your own message, save one of those spots for yourself."
+    },
+    {
+      "question": "Which card link should I share?",
+      "answer": "Send the signing link to coworkers so they can add messages. After you publish the card, send the separate reading link to the recipient. Keep the management link private because anyone with it can manage the card."
+    },
+    {
       "question": "Do coworkers need an account to sign?",
       "answer": "No. They follow the invitation and add their name and message without signing in."
     },
@@ -114,10 +122,26 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "How many people can sign a free group card?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A free GroupCardMaker card holds up to 8 signatures. If you want to add your own message, save one of those spots for yourself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which card link should I share?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Send the signing link to coworkers so they can add messages. After you publish the card, send the separate reading link to the recipient. Keep the management link private because anyone with it can manage the card."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Do coworkers need an account to sign?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Coworkers use their invite to add a name and message without signing in."
+              "text": "No. They follow the invitation and add their name and message without signing in."
             }
           },
           {
@@ -125,23 +149,23 @@
             "name": "Can I make a card for someone who works remotely?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Coworkers can write from different devices, so nobody needs to be in the same office or on the same shift."
+              "text": "Yes. Everyone can sign from their own device, even if the team works in different offices or on different shifts."
             }
           },
           {
             "@type": "Question",
-            "name": "Does GroupCardMaker send the card at a scheduled time?",
+            "name": "Can I schedule delivery?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Pick a time you can send it yourself, or arrange for a coworker to hand over the printed copy."
+              "text": "No. You send the finished card yourself. Set a calendar reminder if you want it to arrive just before a farewell call."
             }
           },
           {
             "@type": "Question",
-            "name": "What if I’m planning a surprise?",
+            "name": "How do I keep the card a surprise?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Invite people in a thread the recipient isn’t in. Check the membership before sharing, especially if the thread was created for a project the recipient worked on."
+              "text": "Start a new conversation for the invitation rather than using an existing project chat. Check the member list and ask coworkers not to forward the invitation."
             }
           }
         ]
