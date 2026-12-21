@@ -22,8 +22,8 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-21 · QA keeps finding: commerce:site-payment-redirect: Preview /api/pay/status reports keysBound=false. Trace worker.mjs and imports to /api/pay/checkout and /api/pay/status. Both must use Waffo with PAYMENT_TEST_MERCHANT_ID  — why: it blocked 6 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 6×] (from run_cfcdfec3-a8c-infra-qa)
 - 2026-12-20 · QA keeps finding: semantic:backend:visitor-link:/api/pay/checkout?plan=single:the link "Checkout unavailable" to /api/pay/checkout?plan=single on /pricing/ answers HTTP 503 text/html: an error page in place of what the l — why: it blocked 4 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 4×] (from run_9e3ec383-02d-infra-qa)
-- 2026-12-20 · QA keeps finding: commerce:site-payment-redirect: Preview /api/pay/status reports keysBound=false. Trace worker.mjs and imports to /api/pay/checkout and /api/pay/status. Both must use Waffo with PAYMENT_TEST_MERCHANT_ID  — why: it blocked 5 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 5×] (from run_9e3ec383-02d-infra-qa)
 - 2026-12-18 · 方案 C：Shipsite 平台产品建议，非本站开发指令。存量生成项目支持 GitHub 分支或提交差异审核导入、二进制资源、自定义组件保护、冲突提示、外部协作、预览确认后发布、继承和回滚。 — why: 外部验收设计需原样进入内部版本。 (from dijiang:turn_313de5662c084215b4a3)
 
 ## Lessons
