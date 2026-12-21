@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   turbopack: {
     root: process.cwd(),
+    rules: { "*site-config.json": { condition: "browser", loaders: ["./scripts/browser-config.cjs"], as: "*.js" } },
   },
   experimental: {
     cpus: 2,

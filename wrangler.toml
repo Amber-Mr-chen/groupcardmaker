@@ -20,6 +20,7 @@ binding = "CF_VERSION_METADATA"
 
 [vars]
 SHIPSITE_PROJECT_ID = "prj_909f54a5-de7"
+WAFFO_STORE_ID = "STO_6OpmbB8wYuwUr9Cyl6EY0k"
 NEXT_PUBLIC_SITE_URL = "https://prj-909f54a5-de7-groupcardmaker.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 
@@ -41,6 +42,7 @@ binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
 SHIPSITE_PROJECT_ID = "prj_909f54a5-de7"
+WAFFO_STORE_ID = "STO_6OpmbB8wYuwUr9Cyl6EY0k"
 NEXT_PUBLIC_SITE_URL = "https://prj-909f54a5-de7-groupcardmaker.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
@@ -61,7 +63,9 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
+WAFFO_SINGLE_PRODUCT_ID = "PROD_4IfzYlstiv6PZYOPIkThYV"
 SHIPSITE_PROJECT_ID = "prj_909f54a5-de7"
+WAFFO_STORE_ID = "STO_6OpmbB8wYuwUr9Cyl6EY0k"
 NEXT_PUBLIC_SITE_URL = "https://prj-909f54a5-de7-groupcardmaker.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 

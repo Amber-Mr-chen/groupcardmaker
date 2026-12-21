@@ -237,8 +237,9 @@ function completeJsonLd(
  * inputs and output; the work order and samples stay in lib/site-config.json.
  */
 function pageConfig(config: SiteConfig): SiteConfig {
+  const { analyticsTags, ...page } = config as SiteConfig & { analyticsTags?: unknown };
   return {
-    ...config,
+    ...page,
     toolSpecs: config.toolSpecs?.map((spec) => ({ ...spec, jtbd: spec.title, acceptance: [] })),
     ...(config.runtimeRequirements ? { runtimeRequirements: { ...config.runtimeRequirements, toolPromises: [] } as SiteConfig["runtimeRequirements"] } : {}),
   };

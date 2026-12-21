@@ -1,3 +1,5 @@
+"use client";
+import { useEffect, useState } from 'react';
 import type { NativeRouteProps } from './registry';
 import { Section, Faq } from '@/components/Layout';
 import { SiteHeader, SiteFooter } from '@/components/site/SiteChrome';
@@ -46,6 +48,23 @@ function Offers({ content, config }: NativeRouteProps) {
     };
   });
   const [free, single, monthly, annual] = plans;
+  const [team, setTeam] = useState('team-annual');
+  const [available, setAvailable] = useState<string[]>([]);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch('/api/pay/status', {cache:'no-store', signal: controller.signal})
+      .then(r => r.ok ? r.json() : null)
+      .then(status => {
+        if (status?.ready && status.keysBound && ['live','test'].includes(status.mode)) {
+          setAvailable(Object.keys(status.products || {}).filter(id => status.products[id]));
+        }
+      }).catch(() => {});
+    return () => controller.abort();
+  }, []);
+  function purchase(tier: string) {
+    if (!available.includes(tier)) return <span className={styles.soon}>{s.comingSoon}</span>;
+    return <a href={`/api/pay/checkout?plan=${tier}`} data-shipsite-checkout="" data-product={tier}>Get {tier === 'single' ? 'Single Card' : 'Team'}</a>;
+  }
   const benefits = [
     ['1 active card', 'Up to 8 signatures', 'Share online'],
     ['1 card', 'Up to 50 signatures', 'Printable copy'],
@@ -66,14 +85,14 @@ function Offers({ content, config }: NativeRouteProps) {
           <div className={styles.year}>{annual.billing}</div>
           <div className={styles.options}>
             <div className={styles.switch} role="radiogroup" aria-label={`Team ${s.billingPeriod}`}>
-              <label><input type="radio" name="team-period" value="month"/>Monthly</label>
-              <label><input type="radio" name="team-period" value="year" defaultChecked/>Yearly</label>
+              <label><input type="radio" name="team-period" value="month" onChange={() => setTeam("team")}/>Monthly</label>
+              <label><input type="radio" name="team-period" value="year" onChange={() => setTeam("team-annual")} defaultChecked/>Yearly</label>
             </div>
             <strong>{annual.savings}</strong>
           </div>
         </div> : <p className={styles.detail}>{i === 0 ? 'For a quick group greeting. No sign-in required.' : 'For a larger group and a printed keepsake. Pay once.'}</p>}
         <ul>{benefits[i].map(text => <li key={text}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M2 8l4 4 8-9" stroke="#ad3828" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg>{text}</li>)}</ul>
-        {i === 0 ? <a href="/#tool">{content.ctas?.[0]?.label} <span aria-hidden="true">→</span></a> : <span className={styles.soon}>{s.comingSoon}</span>}
+        {i === 0 ? <a href="/#tool">{content.ctas?.[0]?.label} <span aria-hidden="true">→</span></a> : purchase(i === 1 ? 'single' : team)}
       </article>)}
     </div>
     <p className={styles.tax}>Prices in USD. Any applicable tax will be shown at checkout.</p>
