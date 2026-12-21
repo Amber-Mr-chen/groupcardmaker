@@ -1459,14 +1459,6 @@
       "google_sign_in"
     ]
   },
-  "analyticsTags": {
-    "ga4": "G-BBBCL5HK3F",
-    "clarity": "zuu71tp41e",
-    "cloudflare": "463d7f6aa4ef4e419957a32a730bf3e0",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "groupcardmaker.online"
-    }
-  },
+  "analyticsTags": {},
   "googleSiteVerification": "zNXXEi8x8LK-Z59_CZjokszZNst-5qbBQrjqDsDEnZ0"
 }
