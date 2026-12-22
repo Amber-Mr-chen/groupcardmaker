@@ -111,10 +111,8 @@ export function cspRouteKey(pathname) {
 // default policy, so ad networks, partners' referral reports and API keys
 // restricted by referrer still see where the visitor came from. Must stay
 // behavior-identical to referrerPolicyFor in worker.backend.mjs.
-export function referrerPolicyFor(requestUrl) {
-  let host = "";
-  try { host = new URL(requestUrl).hostname.toLowerCase(); } catch { /* unparsable: strictest */ return "same-origin"; }
-  return host === "workers.dev" || host.endsWith(".workers.dev") ? "same-origin" : "strict-origin-when-cross-origin";
+export function referrerPolicyFor() {
+  return "no-referrer";
 }
 
 // Search hygiene the asset layer leaves out (claude-seo audit of Beat Maker,
@@ -227,7 +225,7 @@ export default {
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");
     else headers.delete("X-Frame-Options");
-    headers.set("Referrer-Policy", referrerPolicyFor(request.url));
+    headers.set("Referrer-Policy", referrerPolicyFor());
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
     const enforceScriptSrc = String(env.CSP_SCRIPT_SRC ?? "").toLowerCase() === "enforce";

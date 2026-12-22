@@ -18,6 +18,8 @@ function FooterGroup({group, index}: {group: NonNullable<SiteConfig["footerGroup
  </div>;
 }
 
+import { PrivacyChoices } from "../Analytics";
+
 export function SiteFooter({config}:{config:SiteConfig}) {
  const [year, setYear] = useState<number | null>(null);
  useEffect(() => { setYear(new Date().getFullYear()); }, []);
@@ -26,6 +28,7 @@ export function SiteFooter({config}:{config:SiteConfig}) {
    <strong>GroupCardMaker</strong>
    <p>One card. Everyone’s wishes.</p>
    <a href="mailto:hello@groupcardmaker.online">hello@groupcardmaker.online</a>
+   <PrivacyChoices />
   </div>
   {config.footerGroups?.map((group,index) => <FooterGroup key={group.title} group={group} index={index}/>)}
  </Footer>;
