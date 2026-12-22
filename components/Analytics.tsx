@@ -43,35 +43,38 @@ export function PrivacyChoices() {
   </details>;
 }
 
-// Only a fixed public page label crosses into the opaque, script-only frame.
-// No parent DOM, referrer, first-party cookie access or replay.
 function publicCounter() {
   const {ga4, plausible} = config.analyticsTags;
   if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production" || location.origin !== `https://${plausible.domain}` ||
       location.search || location.hash || !/^\/(about|privacy|cookies|terms|refunds?)\/$/.test(location.pathname) ||
       document.querySelector('form,input,textarea,select,[contenteditable]')) return;
   const label = location.pathname;
-  const frame = document.createElement("iframe");
-  frame.hidden = true;
-  frame.title = "Optional analytics";
-  frame.sandbox.add("allow-scripts");
-  frame.referrerPolicy = "no-referrer";
-  frame.srcdoc = `<meta name="referrer" content="no-referrer"><script>
-    window.dataLayer=[];function gtag(){dataLayer.push(arguments)}
-    gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-    gtag('js',new Date());
-    gtag('config','${ga4}',{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:'${label}',page_title:'Public information',page_referrer:''});
-    gtag('event','page_view',{page_location:'${label}',page_referrer:''});
-    window.plausible={q:[['pageview',{u:'${label}'}]]};
-    </script><script async src="https://www.googletagmanager.com/gtag/js?id=${ga4}"></script><script async data-domain="${plausible.domain}" src="${plausible.src.replace('script.js','script.manual.js')}"></script>`;
-  document.body.append(frame);
-  return frame;
+  if (document.referrer) return;
+  const w = window as Window & {dataLayer?: unknown[]; plausible?: {q: unknown[]}};
+  const queue = w.dataLayer ??= [];
+  function gtag(..._args: unknown[]) { queue.push(arguments); }
+  gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  gtag('js',new Date());
+  gtag('config',ga4,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:label,page_title:'Public information',page_referrer:''});
+  gtag('event','page_view',{page_location:label,page_referrer:''});
+  w.plausible={q:[['pageview',{u:label}]]};
+  const google = document.createElement('script');
+  google.src = `https://www.googletagmanager.com/gtag/js?id=${ga4}`;
+  const counter = document.createElement('script');
+  counter.dataset.domain = plausible.domain;
+  counter.src = plausible.src.replace('script.js','script.manual.js');
+  for (const tag of [google,counter]) {
+    tag.async = true;
+    tag.referrerPolicy = 'no-referrer';
+    document.head.appendChild(tag);
+  }
+  return () => { google.remove(); counter.remove(); };
 }
 
 export default function Analytics() {
   useEffect(() => {
-    let frame: HTMLIFrameElement | undefined;
-    function stop() { frame?.remove(); frame = undefined; }
+    let frame: (() => void) | undefined;
+    function stop() { frame?.(); frame = undefined; }
     function sync() {
       const agreed = choice() === "allow";
       allowMeasurement(agreed);
