@@ -111,10 +111,8 @@ export function cspRouteKey(pathname) {
 // default policy, so ad networks, partners' referral reports and API keys
 // restricted by referrer still see where the visitor came from. Must stay
 // behavior-identical to referrerPolicyFor in worker.backend.mjs.
-export function referrerPolicyFor(requestUrl) {
-  let host = "";
-  try { host = new URL(requestUrl).hostname.toLowerCase(); } catch { /* unparsable: strictest */ return "same-origin"; }
-  return host === "workers.dev" || host.endsWith(".workers.dev") ? "same-origin" : "strict-origin-when-cross-origin";
+export function referrerPolicyFor() {
+  return "no-referrer";
 }
 
 // Search hygiene the asset layer leaves out (claude-seo audit of Beat Maker,
@@ -201,6 +199,17 @@ async function retainedStyle(request, response, env, ctx) {
 export default {
   async fetch(request, env, ctx) {
     if (new URL(request.url).pathname.startsWith("/api/")) {
+      const url = new URL(request.url);
+      if (url.pathname === '/api/privacy/clear' && request.method === 'POST' && request.headers.get('Sec-Fetch-Site') === 'same-origin') {
+        const headers = new Headers({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
+        for (const pair of (request.headers.get('Cookie') || '').split(';')) {
+          const name = pair.split('=')[0].trim();
+          if (!/^(?:_ga(?:_\w+)?|_gid|_gat(?:_\w+)?|_clck|_clsk|_cltk|_gcl_\w+)$/.test(name)) continue;
+          headers.append('Set-Cookie', `${name}=; Max-Age=0; Path=/`);
+          if (url.hostname.endsWith('.groupcardmaker.online')) headers.append('Set-Cookie', `${name}=; Max-Age=0; Path=/; Domain=groupcardmaker.online`);
+        }
+        return new Response(null,{status:204,headers});
+      }
       try { const response = await cardsApi(request, env) || await accountsApi(request, env);
         if (response) { const h = new Headers(response.headers); h.set("X-Content-Type-Options", "nosniff"); h.set("Cache-Control", "no-store"); if(env.SHIPSITE_ENVIRONMENT !== "production") h.set("X-Robots-Tag", "noindex, nofollow"); return new Response(response.body,{status:response.status,headers:h}); }
       } catch(error) { console.error(error); return Response.json({error:"service_error"},{status:500}); }
@@ -227,7 +236,7 @@ export default {
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");
     else headers.delete("X-Frame-Options");
-    headers.set("Referrer-Policy", referrerPolicyFor(request.url));
+    headers.set("Referrer-Policy", referrerPolicyFor());
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
     const enforceScriptSrc = String(env.CSP_SCRIPT_SRC ?? "").toLowerCase() === "enforce";

@@ -83,6 +83,14 @@
   ],
   "faq": [
     {
+      "question": "What can I do for free?",
+      "answer": "You can collect up to 8 signatures and share the finished card online. You can have one unpublished free card at a time."
+    },
+    {
+      "question": "Can I print a free card or buy an upgrade?",
+      "answer": "No. Free cards are online only and don’t include a printable copy. Single Card and Team are coming soon and aren’t available to buy yet."
+    },
+    {
       "question": "When will a card upgrade be useful?",
       "answer": "Once paid plans launch, you’ll be able to upgrade a card you’ve already started if you expect more signatures than the free card can hold or need to print it."
     },
@@ -124,18 +132,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "When should I upgrade a card?",
+            "name": "What can I do for free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Upgrade when you expect more signatures than the free card can hold or when you need to print the finished card. You can upgrade the card you already started."
+              "text": "You can collect up to 8 signatures and share the finished card online. You can have one unpublished free card at a time."
             }
           },
           {
             "@type": "Question",
-            "name": "What if I’ve used my Team allowance?",
+            "name": "Can I print a free card or buy an upgrade?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Check the next reset date when you manage your card. Unused cards don’t roll over. You can buy a Single Card upgrade for the current card, or use free digital delivery within its limits."
+              "text": "No. Free cards are online only and don’t include a printable copy. Single Card and Team are coming soon and aren’t available to buy yet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When will a card upgrade be useful?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Once paid plans launch, you’ll be able to upgrade a card you’ve already started if you expect more signatures than the free card can hold or need to print it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What will happen if I use my Team allowance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Once Team launches, you’ll be able to check the next reset date when you manage your card. Unused cards won’t roll over. You’ll have the option to buy a Single Card upgrade for the current card or use free digital delivery within its limits."
             }
           },
           {
