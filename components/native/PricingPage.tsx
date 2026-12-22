@@ -84,7 +84,7 @@ export default function PricingPage(props: NativeRouteProps) {
   const {content, config} = props;
   return <>
     <SiteHeader config={config}/>
-    <main id="main" className="pricing-page">
+    <main id="main" className="pricing-page"><p className="gNotice">Only free online cards are available. Paid plans and printing are coming soon.</p>
       <Offers {...props}/>
       {content.sections.filter(section => section.id !== 'plans').map(section =>
         <Section key={section.id} id={section.id} title={section.title} className={`pricing-${section.id}`}>

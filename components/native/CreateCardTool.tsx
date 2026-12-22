@@ -1,9 +1,10 @@
 "use client";
+import {Album,Picker,SaveLink} from "../custom-design/Album";
 import {homeCreated} from "../Analytics";
 import {track} from "@/lib/shipsite-events";
 import { useRef, useState } from "react";
 import { ToolFrame, Field, Fields, PrimaryAction } from "@/components/Layout";
-import {Paper,Voices} from '../custom-design/Paper';
+import {Voices} from '../custom-design/Paper';
 import {cardLink,PrivateLink} from './PrivateLink';
 export function CreateCardTool({s,title,intro}:{intro?:string,title:string,s:Record<string,string>}) {
  const [recipient,setRecipient]=useState("");const [size,setSize]=useState("8");const [cover,setCover]=useState("warm");const [prompt,setPrompt]=useState("");const [state,setState]=useState<"idle"|"working"|"success"|"error">("idle");const [error,setError]=useState("");const [result,setResult]=useState<{signingUrl:string;managementUrl:string}|null>(null);const [copied,setCopied]=useState(false);
@@ -61,7 +62,7 @@ export function CreateCardTool({s,title,intro}:{intro?:string,title:string,s:Rec
  <p>{intro}</p>
  <div data-capability="create-card" data-operation="tool-spec" data-state={state} data-error={state==="error"?"create_failed":undefined}><ToolFrame id="tool" state={state}><div className="ss-tool-part">{!result&&<><Fields><Field label={s.recipient} htmlFor="recipient"><input id="recipient" onKeyDown={e=>{if(e.key==="Enter"&&!e.nativeEvent.isComposing){e.preventDefault();if(!e.repeat)void create();}}} disabled={state==="working"||!!result} data-tool-input="recipient" value={recipient} onChange={e=>setRecipient(e.target.value)} maxLength={80} placeholder={s.recipientHint}/></Field><Field label={s.groupSize} htmlFor="field-groupSize"><input id="field-groupSize" disabled={state==="working"||!!result} data-tool-input="groupsize" onKeyDown={e=>{if(e.key==="Enter"&&!e.repeat)void create()}} type="number" min={1} max={50} value={size} onChange={e=>{setSize(e.target.value);if(error&&error!==s.activeCard){setError("");setState("idle");}}}/></Field></Fields>
  {error&&<p role="alert">{error}{error===s.activeCard&&<> <a href="/manage/">{s.openManagement}</a>. {s.publishFirst}</>}</p>}
- <div className="pickCover"><Field label={s.cover} htmlFor="field-cover"><select id="field-cover" disabled={state==="working"||!!result} data-tool-input="cover" value={cover} onChange={e=>setCover(e.target.value)}><option value="warm">{s.warm}</option><option value="sage">{s.sage}</option><option value="navy">{s.navy}</option></select></Field></div>
+ <Picker value={cover} locked={locked} onPick={setCover}/><a href="#sample-card" className="gJump">Preview this design ↓</a>
  <div className="capacity" role="status" data-plan-match>{invalid?"Enter a whole number from 1 to 50.":over?<>You’re expecting {Number(size)} signatures. Free cards hold 8. Larger groups need a paid plan. Paid plans aren’t available yet. <a href="/pricing/" target="_blank" rel="noopener noreferrer">View plans</a></>:"One unpublished free card at a time. Publishing frees your slot; closing signing doesn’t."}</div>
  {over||invalid?<PrimaryAction onClick={editSize}>Edit signature count</PrimaryAction>:hasRecipient ? <PrimaryAction data-tool-action="run" data-jtbd-action aria-disabled={state==="working"} onClick={()=>void create()}>{state==="working"?s.creating:s.create}</PrimaryAction>
  : <PrimaryAction onClick={focusRecipient}>{s.addRecipient}</PrimaryAction>}
@@ -78,6 +79,6 @@ export function CreateCardTool({s,title,intro}:{intro?:string,title:string,s:Rec
  {privateNotice&&<p>{privateNotice}</p>}<PrivateLink url={result.managementUrl}/>
  <a href="/contact/">Share feedback about making your card</a></div>}
  </div>{!result&&<details className="ss-tool-more"><summary>{s.more}</summary><div className="ss-tool-part"><Field label={s.prompt} htmlFor="field-prompt"><textarea id="field-prompt" disabled={state==="working"||!!result} data-tool-input="prompt" value={prompt} maxLength={500} onChange={e=>setPrompt(e.target.value)}/></Field></div></details>}</ToolFrame></div></div>
- <Paper name={recipient} cover={cover}/></div>
+ <div className="gSample" id="sample-card"><small>Live preview · sample messages</small><Album cover={cover} recipient={recipient} messages={[{name:'Mia',message:'We’ll miss your morning stories!'},{name:'Leo',message:'Here’s to your next adventure!'}]}/><a className="gJump" href="#tool">Back to my card ↑</a></div></div>
  <Voices/></>;
 }
