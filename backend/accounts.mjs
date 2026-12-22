@@ -1,3 +1,4 @@
+import { paymentStatus } from './billing.mjs';
 const json=(data,status=200,headers={})=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store',...headers}});
 const digest=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)))).map(x=>x.toString(16).padStart(2,'0')).join('');
 const random=()=>crypto.randomUUID()+crypto.randomUUID();
@@ -43,10 +44,15 @@ export async function accountsApi(request,env){
  headers.append('Set-Cookie',`${proofCookie(state)}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
  headers.append('Set-Cookie',`gcm_session=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000`);headers.append('Set-Cookie','shipsite_session_hint=1; Path=/; Secure; SameSite=Lax; Max-Age=2592000');return new Response(null,{status:302,headers});
  }
- if(path==='/api/pay/plan')return json({tier:'free',free_active_limit:1,free_capacity:8,team_remaining:0,reset_at:null,paid_until:null,plans:{free:{capacity:8,active_cards:1,print:false},single:{capacity:50,print:true,price_usd:4.99},team_monthly:{capacity:50,cards_per_period:5,reset_period:'month',rollover:false,print:true,price_usd:22.45},team_yearly:{capacity:50,cards_per_period:5,reset_period:'month',rollover:false,print:true,price_usd:224.50}},billing_ready:false});
- if(path==='/api/pay/status')return json({keysBound:false,mode:env.SHIPSITE_ENVIRONMENT==='production'?'live':'test',project:env.SHIPSITE_PROJECT_ID,products:[]});
+ if(path==='/api/pay/plan')return json({tier:'free',free_active_limit:1,free_capacity:8,team_remaining:0,reset_at:null,paid_until:null,plans:{free:{capacity:8,active_cards:1,print:false},single:{capacity:50,print:true,price_usd:4.99},team_monthly:{capacity:50,cards_per_period:5,reset_period:'month',rollover:false,print:true,price_usd:22.45},team_yearly:{capacity:50,cards_per_period:5,reset_period:'month',rollover:false,print:true,price_usd:224.50}},billing_ready:paymentStatus(env).ready});
+ if(path==='/api/pay/status')return json(paymentStatus(env));
  if(path==='/api/pay/webhook')return json({error:'waffo_not_connected'},503);
  if(path==='/api/pay/return')return Response.redirect(url.origin+'/manage/',302);
- if(path==='/api/pay/checkout'||path==='/api/pay/portal')return human('Payments are not connected yet. No charge has been made. You can continue using a free card.');
+ if(path==='/api/pay/checkout' && !paymentStatus(env).ready){
+   if(request.headers.get('Sec-Fetch-Mode')==='navigate'||request.headers.get('Accept')?.includes('text/html'))
+     return human('Checkout is coming soon. No charge has been made. You can continue using a free card.',200);
+   return json({error:'waffo_not_connected'},503);
+ }
+ if(path==='/api/pay/portal')return human('Payments are not connected yet. No charge has been made. You can continue using a free card.');
  return json({error:'not_found'},404);
 }

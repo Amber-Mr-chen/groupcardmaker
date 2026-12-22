@@ -11,3 +11,11 @@ export function paymentConfig(env) {
   return {merchantId, privateKey: privateKey?.replace(/\\n/g,'\n'), mode:live?'live':'test',
     keysBound:Boolean(merchantId && privateKey), project:env.SHIPSITE_PROJECT_ID, store:env.WAFFO_STORE_ID};
 }
+// No product mappings can be enabled until the site's Waffo store and
+// prices have been verified. Bound credentials alone do not enable sales.
+export function paymentStatus(env) {
+  const { keysBound, mode, project, store } = paymentConfig(env);
+  const products = [];
+  return { keysBound, mode, project, products,
+    ready: Boolean(keysBound && project && store && products.length) };
+}
