@@ -45,8 +45,9 @@
 .switch input { position: absolute; inset: 0; margin: 0; padding: 0; height: 100%; opacity: 0; cursor: pointer; }
 .switch label:has(:checked) { background: white; color: var(--ink); }
 .switch label:has(:focus-visible) { outline: 2px solid var(--accent); }
-.month, .card:has([value='month']:checked) .year { display: none; }
-.card:has([value='month']:checked) .month { display: block; }
+.card .month, .card:has([value='month']:checked) .year { display: none; }
+.card:has([value="month"]:checked) .month { display: block; }
+.card:has([value="month"]:checked) a.month { display: flex; }
 .card ul {
   display: flex;
   flex-direction: column;
@@ -58,7 +59,7 @@
 }
 .card li { display: flex; align-items: baseline; gap: 10px; }
 .card li svg { flex: none; align-self: flex-start; margin-top: 3px; }
-.card a, .soon {
+:where(.card) a {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -67,8 +68,8 @@
   font-weight: 700;
 }
 .soon { background: #fae9d7; color: #775040; }
-.card a { background: #ad3828; color: white; text-decoration: none; gap: 8px; }
-.card a:hover { background: var(--hover); }
+.card a[href] { background: #ad3828; color: white; text-decoration: none; gap: 8px; }
+.card a[href]:hover { background: var(--hover); }
 .tax { margin: 20px auto 0; font-size: 14px; line-height: 20px; color: var(--muted); }
 
 @media (max-width: 790px) {
@@ -80,12 +81,12 @@
   .art { width: 56px; height: 50px; top: 12px; right: 12px; }
   .card h2 { font-size: 22px; line-height: 26px; padding: 0; }
   .soon { grid-area: 1 / 2; justify-self: start; align-self: center; margin: 0 46px 0 7px; font-size: 11px; line-height: 14px; min-height: 0; padding: 3px 7px; text-align: center; }
-  .price, .billing, .card ul, .card a { grid-column: 1 / -1; }
+  .price, .billing, .card ul, .card a[href] { grid-column: 1 / -1; }
   .price { font-size: 31px; line-height: 35px; margin-top: 6px; }
   .detail { display: none; }
   .billing { min-height: 0; margin: 2px 0 0; gap: 5px; }
   .card ul { flex-direction: row; flex-wrap: wrap; gap: 4px 12px; margin-top: 9px; padding: 9px 0 0; }
   .card li { gap: 5px; }
   .card li svg { width: 13px; height: 13px; margin-top: 2px; }
-  .card a { min-height: 42px; margin-top: 12px; font-size: 15px; }
+  .card a[href] { min-height: 42px; margin-top: 12px; font-size: 15px; }
 }
