@@ -70,7 +70,7 @@ export function CreateCardTool({s,title,intro}:{intro?:string,title:string,s:Rec
  <PrivateLink/>
  {state==="working"&&<p role="status">{s.saving}</p>}
  </>}
- {result&&<div data-tool-output data-state="success" role="status"><h2>{s.ready}</h2><strong>Share with signers</strong><Field label={s.signingLink} htmlFor="field-signingLink"><input id="field-signingLink" readOnly value={result.signingUrl}/></Field><p>{s.shareWarning}</p><button className="ss-primary" onClick={async()=>{setPrivateNotice("");setError("");try{await navigator.clipboard.writeText(result.signingUrl);setCopied(true);track("export",{format:"signing_link"});}catch{setError(s.copyError);}}}>{copied?s.copied:s.copySigning}</button>{error&&<p role="alert">{error}</p>}
+ {result&&<div data-tool-output data-state="success" role="status"><h2>{s.ready}</h2><p>Free card for <bdi>{recipient.trim()}</bdi></p><strong>Share with signers</strong><Field label={s.signingLink} htmlFor="field-signingLink"><input id="field-signingLink" readOnly value={result.signingUrl}/></Field><p>{s.shareWarning}</p><button className="ss-primary" onClick={async()=>{setPrivateNotice("");setError("");try{await navigator.clipboard.writeText(result.signingUrl);setCopied(true);track("export",{format:"signing_link"});}catch{setError(s.copyError);}}}>{copied?s.copied:s.copySigning}</button>{error&&<p role="alert">{error}</p>}
  <hr/><h3>Private management link · Do not share</h3>
  <Field label={s.managementLink} htmlFor="private-url"><input id="private-url" readOnly value={result.managementUrl} onFocus={e=>e.target.select()}/></Field>
  <p><strong>{s.managementWarning}</strong></p>
