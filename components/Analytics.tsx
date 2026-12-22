@@ -8,16 +8,10 @@ const key = "gcm.analytics.v1";
 function choice() {
   try { return localStorage.getItem(key); } catch { return null; }
 }
+let clearing: Promise<void> | undefined;
 function clearStats() {
-  try {
-    for (const pair of document.cookie.split(";")) {
-      const name = pair.split("=")[0].trim();
-      if (!/^(?:_ga(?:_.*)?|_gid|_gat(?:_.*)?|_clck|_clsk|_gcl_\w+)$/.test(name)) continue;
-      for (const domain of ["", `; Domain=${location.hostname}`, "; Domain=groupcardmaker.online"]) {
-        document.cookie = `${name}=; Max-Age=0; Path=/${domain}`;
-      }
-    }
-  } catch { /* Cookies blocked */ }
+  return clearing ??= fetch('/api/privacy/clear', {method:'POST', referrerPolicy:'no-referrer',keepalive:true})
+    .then(() => {}, () => {}).finally(() => { clearing = undefined; });
 }
 
 export function PrivacyChoices() {
@@ -31,7 +25,7 @@ export function PrivacyChoices() {
     setCurrent(value);
     window.dispatchEvent(new Event("gcm-choice"));
     if (!yes) clearStats();
-    if (withdraw) location.reload();
+    if (withdraw) void clearStats().then(() => location.reload());
   }
   return <details>
     <summary>Privacy choices</summary>
@@ -45,7 +39,7 @@ export function PrivacyChoices() {
 
 function publicCounter() {
   const {ga4, plausible} = config.analyticsTags;
-  if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production" || location.origin !== `https://${plausible.domain}` ||
+  if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production" || location.protocol !== "https:" || location.host !== plausible.domain ||
       location.search || location.hash || !/^\/(about|privacy|cookies|terms|refunds?)\/$/.test(location.pathname) ||
       document.querySelector('form,input,textarea,select,[contenteditable]')) return;
   const label = location.pathname;
@@ -86,7 +80,7 @@ export default function Analytics() {
       if (event.key && event.key !== key) return;
       const active = !!frame;
       sync();
-      if (active && !frame) location.reload();
+      if (active && !frame) void clearStats().then(() => location.reload());
     }
     sync();
     window.addEventListener("storage", changed);
