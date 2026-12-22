@@ -33,7 +33,7 @@ export async function cardsApi(request,env){
  return saved({ok:true});}
  if(path==='/api/cards'){
  if(request.method!=='POST')return fail('method_not_allowed',405);
- if(!text(body.recipient,80)||!Number.isInteger(body.groupsize)||body.groupsize<1||body.groupsize>50||!['warm','sage','navy'].includes(body.cover)||!['free','team'].includes(body.funding)||typeof(body.prompt||'')!=='string'||(body.prompt||'').length>500)return fail('invalid_input');if(body.funding==='team')return fail('sign_in_required',401);
+ if(!text(body.recipient,80)||!Number.isInteger(body.groupsize)||body.groupsize<1||body.groupsize>50||!['warm','sage','navy','folio','party','orbit','post','trail','letter','journal','sun','line'].includes(body.cover)||!['free','team'].includes(body.funding)||typeof(body.prompt||'')!=='string'||(body.prompt||'').length>500)return fail('invalid_input');if(body.funding==='team')return fail('sign_in_required',401);
  const id=crypto.randomUUID(),sign=token(),manage=token();try{await db.batch([db.prepare('INSERT INTO cards(id,organizer_id,recipient,expected_size,cover,prompt) VALUES(?,?,?,?,?,?)').bind(id,visitorHash,body.recipient.trim(),body.groupsize,body.cover,body.prompt||''),db.prepare('INSERT INTO card_links(hash,card_id,role) VALUES(?,?,?)').bind(await hash(sign),id,'sign'),db.prepare('INSERT INTO card_links(hash,card_id,role) VALUES(?,?,?)').bind(await hash(manage),id,'manage')]);}catch(e){if(String(e).includes('UNIQUE'))return fail('active_free_card_exists',409);throw e;}
  return saved({id,signing_link:'/sign/#'+sign,management_link:'/manage/#'+manage,tier:'free'});}
  const messages=async()=> (await db.prepare('SELECT id,name,body AS message FROM messages WHERE card_id=? ORDER BY created_at,id').bind(link.id).all()).results;
