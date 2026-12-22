@@ -1,15 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import config from "../lib/site-config.json";
 import { allowMeasurement, mayReport, pageView } from "../lib/shipsite-events";
 
 const key = "gcm.analytics.v1";
+let deniedInMemory = false;
 function choice() {
+  if (deniedInMemory) return "deny";
   try { return localStorage.getItem(key); } catch { return null; }
 }
 let clearing: Promise<void> | undefined;
 function clearStats() {
+  try { localStorage.removeItem('_cltk'); } catch {}
+  try { sessionStorage.removeItem('_cltk'); } catch {}
   return clearing ??= fetch('/api/privacy/clear', {method:'POST', referrerPolicy:'no-referrer',keepalive:true})
     .then(() => {}, () => {}).finally(() => { clearing = undefined; });
 }
@@ -17,19 +22,38 @@ function clearStats() {
 export function PrivacyChoices() {
   const [current, setCurrent] = useState<string | null>(null);
   const [error, setError] = useState(false);
-  useEffect(() => setCurrent(choice()), []);
+  useEffect(() => {
+    const refresh = () => setCurrent(choice());
+    refresh();
+    window.addEventListener('storage', refresh);
+    window.addEventListener('pageshow', refresh);
+    return () => {
+      window.removeEventListener('storage', refresh);
+      window.removeEventListener('pageshow', refresh);
+    };
+  }, []);
   function save(yes: boolean) {
     const value = yes ? "allow" : "deny";
-    try { localStorage.setItem(key, value); } catch { setError(true); if (yes) return; }
-    const withdraw = !yes && current === "allow";
+    const withdraw = !yes && choice() === "allow";
+    let persisted = false;
+    try {
+      localStorage.setItem(key, value);
+      persisted = true;
+      deniedInMemory = false;
+      setError(false);
+    } catch {
+      setError(true);
+      if (yes) return;
+      deniedInMemory = true;
+      try { localStorage.removeItem(key); } catch {}
+    }
     setCurrent(value);
     window.dispatchEvent(new Event("gcm-choice"));
-    if (!yes) clearStats();
-    if (withdraw) void clearStats().then(() => location.reload());
+    if (!yes) void clearStats().then(() => { if (withdraw && persisted && choice() === "deny") location.reload(); });
   }
   return <details>
     <summary>Privacy choices</summary>
-    <p>Optional analytics: {current === "allow" ? "allowed" : "off"}. Allow Google Analytics and Plausible to count visits on public information pages? Card tools stay available either way. Privacy signals take priority.</p>
+    <p>Optional analytics: {current === "allow" ? "allowed" : "off"}. Allow Google Analytics and Plausible to count home and pricing visits and successful card creation on the home page? Card tools stay available either way. Privacy signals take priority.</p>
     {process.env.NEXT_PUBLIC_BUILD_ENV !== "production" && <p>Preview only: no third-party analytics.</p>}
     <button type="button" onClick={() => save(true)}>Allow analytics</button>{" "}
     <button type="button" onClick={() => save(false)}>{current === "allow" ? "Withdraw consent" : "Reject analytics"}</button>
@@ -37,65 +61,59 @@ export function PrivacyChoices() {
   </details>;
 }
 
-function publicCounter() {
+// No vendor code runs in the document. Only these constants cross the bridge.
+let lastPath = '';
+let visit = '';
+function report(created: boolean) {
   const {ga4, plausible} = config.analyticsTags;
-  if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production" || location.protocol !== "https:" || location.host !== plausible.domain ||
-      location.search || location.hash || !/^\/(about|privacy|cookies|terms|refunds?)\/$/.test(location.pathname) ||
-      document.querySelector('form,input,textarea,select,[contenteditable]')) return;
-  const label = location.pathname;
-  if (document.referrer) return;
-  const w = window as Window & {dataLayer?: unknown[]; plausible?: {q: unknown[]}};
-  const queue = w.dataLayer ??= [];
-  function gtag(..._args: unknown[]) { queue.push(arguments); }
-  gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-  gtag('js',new Date());
-  gtag('config',ga4,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:label,page_title:'Public information',page_referrer:''});
-  gtag('event','page_view',{page_location:label,page_referrer:''});
-  w.plausible={q:[['pageview',{u:label}]]};
-  const google = document.createElement('script');
-  google.src = `https://www.googletagmanager.com/gtag/js?id=${ga4}`;
-  const counter = document.createElement('script');
-  counter.dataset.domain = plausible.domain;
-  counter.src = plausible.src.replace('script.js','script.manual.js');
-  for (const tag of [google,counter]) {
-    tag.async = true;
-    tag.referrerPolicy = 'no-referrer';
-    document.head.appendChild(tag);
+  const path = location.pathname;
+  if (path !== lastPath) { lastPath = path; visit = ''; }
+  if (process.env.NEXT_PUBLIC_BUILD_ENV !== 'production' || location.protocol !== 'https:' ||
+      location.host !== plausible.domain || choice() !== 'allow' || !mayReport()) {
+    visit = '';
+    return;
   }
-  return () => { google.remove(); counter.remove(); };
+  const home = path === '/';
+  if (!home && (created || path !== '/pricing/')) return;
+  if (!created && visit) return;
+  const url = `https://${plausible.domain}${home ? '/' : '/pricing/'}`;
+  const options: RequestInit = {method:'POST', credentials:'omit', referrerPolicy:'no-referrer',
+    redirect:'error', keepalive:true, mode:'no-cors', cache:'no-store'};
+  visit ||= crypto.randomUUID();
+  const params = new URLSearchParams({v:'2', tid:ga4, cid:visit, dl:url, dt:home?'Home':'Pricing',
+    en:created?'card_created':'page_view', npa:'1'});
+  void fetch(`https://www.google-analytics.com/g/collect?${params}`, options).catch(() => {});
+  void fetch(new URL('/api/event', plausible.src), {...options, body:JSON.stringify({
+    domain:plausible.domain, url, name:created?'card_created':'pageview'
+  })}).catch(() => {});
+}
+
+export function homeCreated() {
+  try { report(true); } catch { /* Measurement cannot affect a successful creation. */ }
 }
 
 export default function Analytics() {
+  const pathname = usePathname();
   useEffect(() => {
-    let frame: (() => void) | undefined;
-    function stop() { frame?.(); frame = undefined; }
     function sync() {
       const agreed = choice() === "allow";
       allowMeasurement(agreed);
       if (mayReport() && !location.search && !location.hash && ["/", "/pricing/", "/about/", "/terms/", "/privacy/", "/cookies/", "/refund/", "/refunds/"].includes(location.pathname)) pageView();
-      if (!agreed || !mayReport()) { stop(); clearStats(); return; }
-      frame ??= publicCounter();
+      if (!agreed || !mayReport()) clearStats();
+      report(false);
     }
     function changed(event: StorageEvent) {
-      if (event.key && event.key !== key) return;
-      const active = !!frame;
-      sync();
-      if (active && !frame) void clearStats().then(() => location.reload());
+      if (!event.key || event.key === key) sync();
     }
     sync();
     window.addEventListener("storage", changed);
     window.addEventListener("gcm-choice", sync);
-    window.addEventListener("pagehide", stop);
     window.addEventListener("pageshow", sync);
-    window.addEventListener("hashchange", stop);
     return () => {
-      stop();
       window.removeEventListener("storage", changed);
       window.removeEventListener("gcm-choice", sync);
-      window.removeEventListener("pagehide", stop);
       window.removeEventListener("pageshow", sync);
-      window.removeEventListener("hashchange", stop);
     };
-  }, []);
+  }, [pathname]);
   return null;
 }

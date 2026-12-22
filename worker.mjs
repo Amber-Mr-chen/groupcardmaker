@@ -204,7 +204,7 @@ export default {
         const headers = new Headers({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
         for (const pair of (request.headers.get('Cookie') || '').split(';')) {
           const name = pair.split('=')[0].trim();
-          if (!/^(?:_ga(?:_\w+)?|_gid|_gat(?:_\w+)?|_clck|_clsk|_gcl_\w+)$/.test(name)) continue;
+          if (!/^(?:_ga(?:_\w+)?|_gid|_gat(?:_\w+)?|_clck|_clsk|_cltk|_gcl_\w+)$/.test(name)) continue;
           headers.append('Set-Cookie', `${name}=; Max-Age=0; Path=/`);
           if (url.hostname.endsWith('.groupcardmaker.online')) headers.append('Set-Cookie', `${name}=; Max-Age=0; Path=/; Domain=groupcardmaker.online`);
         }

@@ -1,4 +1,5 @@
 "use client";
+import {homeCreated} from "../Analytics";
 import {track} from "@/lib/shipsite-events";
 import { useRef, useState } from "react";
 import { ToolFrame, Field, Fields, PrimaryAction } from "@/components/Layout";
@@ -41,6 +42,7 @@ export function CreateCardTool({s,title,intro}:{intro?:string,title:string,s:Rec
    if(!signingUrl||!managementUrl||signingUrl.split("#")[1]===managementUrl.split("#")[1])return fail(s.createError);
    retry.current=null;
    setResult({signingUrl,managementUrl});setState("success");
+   homeCreated();
   }catch(error){
    fail(error instanceof SyntaxError?s.createError:s.createNetwork);
   }finally{pending.current=false;}
