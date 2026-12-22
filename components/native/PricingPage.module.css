@@ -80,7 +80,7 @@
   .art { width: 56px; height: 50px; top: 12px; right: 12px; }
   .card h2 { font-size: 22px; line-height: 26px; padding: 0; }
   .soon { grid-area: 1 / 2; justify-self: start; align-self: center; margin: 0 46px 0 7px; font-size: 11px; line-height: 14px; min-height: 0; padding: 3px 7px; text-align: center; }
-  .price, .billing, .card ul, .card a { grid-column: 1 / -1; }
+  .price, .billing, .card ul, .card a, .card > .year, .card > .month { grid-column: 1 / -1; }
   .price { font-size: 31px; line-height: 35px; margin-top: 6px; }
   .detail { display: none; }
   .billing { min-height: 0; margin: 2px 0 0; gap: 5px; }
