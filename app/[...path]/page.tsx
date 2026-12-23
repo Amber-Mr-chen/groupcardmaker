@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     // tech-seo (QA reads the first tag) and can leak a preview into the index.
     robots: isPreviewDeployment()
       ? { index: false, follow: false }
-      : { index: route?.index ?? true, follow: true },
+      : { index: route?.index ?? false, follow: !!route?.index },
   };
 }
 

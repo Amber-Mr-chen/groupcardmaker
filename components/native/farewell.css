@@ -1,0 +1,75 @@
+.farewell14 {
+  margin: 18px 0;
+  padding: 16px;
+  border: 1px solid #d9c5ab;
+  border-radius: 14px;
+  background: #fffaf1;
+  overflow-wrap: anywhere;
+}
+.farewell14 summary {
+  cursor: pointer;
+  color: #733326;
+  font-weight: 600;
+}
+.farewell14 :is(textarea, input) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+  margin: 10px 0;
+  padding: 8px;
+}
+.farewell14 button {
+  margin: 4px;
+}
+.bookDialog14[open] {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  margin: auto;
+  width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  max-width: 100vw;
+  padding: 0;
+  border: 0;
+  background: #fffaf1;
+  overflow: hidden;
+}
+.bookDialog14 > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 2vw;
+  font-size: 14px;
+  gap: 12px;
+}
+.bookDialog14 button {
+  flex-shrink: 0;
+}
+.bookDialog14 iframe {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  border: 0;
+}
+body:has(.bookDialog14[open]) {
+  overflow: hidden;
+}
+.online13 .book13 b {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.online13 .book13 > div {
+  min-width: 0;
+}
+.studioShelf a {
+  color: #783729;
+  text-decoration: underline;
+}
+@media print {
+  .farewell14 {
+    display: none !important;
+  }
+}

@@ -8,7 +8,7 @@
     {
       "id": "information-we-use",
       "title": "Information we use",
-      "body": "The site uses the recipient name, expected group size and cover choice to prepare the card. Contributor names and messages are saved with the card, and a receipt confirmation is recorded only if the recipient chooses to confirm.",
+      "body": "The site uses the recipient name, optional prompt and cover choice to prepare the card. Contributor names and messages are saved with the card, and a receipt confirmation is recorded only if the recipient chooses to confirm.",
       "items": [
         {
           "title": "Orders",
@@ -38,7 +38,7 @@
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "The general 7-day cloud file rule does not apply to greeting cards. Card details and contributions are saved on our servers so others can sign and read the card. Your browser remembers your choice in local storage until changed or cleared. Private links may be kept in tab storage for the tab session. Clearing browser data can remove access on that device but does not delete a shared card. We do not specify a fixed retention period for cards, support requests or statistics."
+      "body": "After publishing, you can open a local copy of your messages in the book editor. Photos and book edits stay in that browser until you close or reload the editor. If you choose to answer the optional price survey, we record the answer and time without your card ID, names, messages, photos or private link. The general 7-day cloud file rule does not apply to greeting cards. Card details and contributions are saved on our servers so others can sign and read the card. Your browser remembers your choice in local storage until changed or cleared. Private links may be kept in tab storage for the tab session. Clearing browser data can remove access on that device but does not delete a shared card. We do not specify a fixed retention period for cards, support requests or statistics."
     }
   ],
   "schema": {

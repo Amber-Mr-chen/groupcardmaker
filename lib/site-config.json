@@ -925,12 +925,7 @@
           "placeholder": "Who is leaving?",
           "required": true
         },
-        {
-          "id": "groupsize",
-          "kind": "number",
-          "label": "Expected signatures",
-          "required": true
-        },
+
         {
           "id": "cover",
           "kind": "select",
@@ -938,16 +933,16 @@
           "required": true,
           "options": [
             {
-              "value": "warm",
-              "label": "Warm"
+              "value": "riviera",
+              "label": "Riviera"
             },
             {
-              "value": "sage",
-              "label": "Sage"
+              "value": "meadow",
+              "label": "Meadow"
             },
             {
-              "value": "navy",
-              "label": "Navy"
+              "value": "orbit13",
+              "label": "Orbit"
             }
           ]
         },
@@ -967,8 +962,7 @@
           "id": "free-shared",
           "given": {
             "recipient": "Maya",
-            "groupsize": "6",
-            "cover": "sage",
+            "cover": "meadow",
             "prompt": "Thank Maya for one specific thing."
           },
           "expect": [
@@ -991,45 +985,37 @@
           ]
         },
         {
-          "id": "paid-preview",
+          "id": "online-preview",
           "given": {
             "recipient": "Jordan",
-            "groupsize": "12",
-            "cover": "navy"
+            "cover": "orbit13"
           },
           "expect": [],
           "actions": [
             {
               "do": "assert-text",
               "target": "[data-plan-match]",
-              "contains": "Single Card"
+              "contains": "Unlimited"
             },
             {
               "do": "assert-text",
-              "target": "[data-plan-match]",
-              "contains": "$4.99"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-card-sample]",
+              "target": "#sample-card",
               "contains": "Jordan"
             }
           ]
         },
         {
-          "id": "invalid-size",
+          "id": "riviera-preview",
           "given": {
             "recipient": "Maya",
-            "groupsize": "0",
-            "cover": "sage"
+            "cover": "riviera"
           },
           "expect": [
             {
               "kind": "contains",
-              "value": "Enter at least 1 expected signature."
+              "value": "Maya"
             }
-          ],
-          "expectedState": "error"
+          ]
         }
       ],
       "execution": "server",
