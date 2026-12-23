@@ -46,15 +46,19 @@ export async function accountsApi(request,env){
  }
  if(path==='/api/pay/plan')return json({tier:'free',free_active_limit:1,free_capacity:8,team_remaining:0,reset_at:null,paid_until:null,plans:{free:{capacity:8,active_cards:1,print:false},single:{capacity:50,print:true,price_usd:4.99},team_monthly:{capacity:50,cards_per_period:5,reset_period:'month',rollover:false,print:true,price_usd:22.45},team_yearly:{capacity:50,cards_per_period:5,reset_period:'month',rollover:false,print:true,price_usd:224.50}},billing_ready:false});
  if(path==='/api/pay/status'||path==='/api/pay/checkout'){
-  const live=env.SHIPSITE_ENVIRONMENT==='production';
-  const merchant=live?env.PAYMENT_MERCHANT_ID:env.PAYMENT_TEST_MERCHANT_ID;
-  const privateKey=live?env.PAYMENT_PRIVATE_KEY:env.PAYMENT_TEST_PRIVATE_KEY;
+  const mode=env.SHIPSITE_ENVIRONMENT==='production'?'live':env.SHIPSITE_ENVIRONMENT==='preview'?'test':'setup';
+  const merchant=mode==='live'?env.PAYMENT_MERCHANT_ID:mode==='test'?env.PAYMENT_TEST_MERCHANT_ID:null;
+  const privateKey=mode==='live'?env.PAYMENT_PRIVATE_KEY:mode==='test'?env.PAYMENT_TEST_PRIVATE_KEY:null;
   const keysBound=Boolean(merchant?.trim()&&privateKey?.trim());
-  // Binding presence does not authenticate a merchant or verify any prices.
-  // No active checkout products until the project store is verified.
+  const project=env.SHIPSITE_PROJECT_ID?.trim()||null;
+  // A deployed store binding alone is not evidence of catalog ownership.
+  // Never advertise an unverified product or infer approval from key presence.
   const products=[];
-  const ready=Boolean(keysBound&&env.SHIPSITE_PROJECT_ID&&env.WAFFO_STORE_ID&&products.length);
-  if(path==='/api/pay/status')return json({keysBound,ready,mode:live?'live':'test',project:env.SHIPSITE_PROJECT_ID,products});
+  const reason=mode==='setup'?'environment_missing':!project?'project_missing':
+   !keysBound?'credentials_missing':!env.WAFFO_STORE_ID?.trim()?'store_missing':
+   !products.length?'catalog_unverified':'checkout_unavailable';
+  const ready=false;
+  if(path==='/api/pay/status')return json({provider:'waffo',keysBound,ready,mode,project,products,reason});
   if(!ready)return human('Payments are not connected yet. No charge has been made. You can continue using a free card.');
  }
  if(path==='/api/pay/webhook')return json({error:'waffo_not_connected'},503);
