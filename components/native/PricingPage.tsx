@@ -47,13 +47,13 @@ function Offers({ content, config }: NativeRouteProps) {
   });
   const [free, single, monthly, annual] = plans;
   const benefits = [
-    ['1 active card', 'Up to 8 signatures', 'Share online'],
+    ['1 active card', 'Up to 30 signatures', 'Share online'],
     ['1 card', 'Up to 50 signatures', 'Printable copy'],
     ['5 cards per month', '50 signatures per card', '5 printable cards per month']
   ];
   return <section id="plans" className={styles.offers}>
     <h1>{content.h1}</h1>
-    <p className={styles.intro}>Start free with up to 8 signatures.</p>
+    <p className={styles.intro}>Start free with up to 30 signatures.</p>
     <div className={styles.grid}>
       {[free, single, annual].map((plan, i) => <article key={plan.name} className={styles.card}>
         <svg aria-hidden="true" className={styles.art} viewBox="0 0 72 64" stroke="#764130" strokeWidth="1.45" strokeLinejoin="round" strokeLinecap="round">{illustrations[i]}</svg>
