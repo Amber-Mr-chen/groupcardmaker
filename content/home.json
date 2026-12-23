@@ -2,7 +2,7 @@
   "title": "Free Online Group Card Maker | GroupCardMaker",
   "description": "Make a free group farewell card with GroupCardMaker. See what fits your group before inviting coworkers, then send one finished card.",
   "h1": "Online Group Card Maker",
-  "heroText": "Create a free farewell card for up to 8 people to sign. No account needed.",
+  "heroText": "Create a free farewell card for up to 30 people to sign. No account needed.",
   "ctas": [
     {
       "label": "Create my card",
@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "Who’s signing?",
-      "body": "Count yourself if you’ll leave a note. Free cards hold up to 8 signatures, with one unpublished card at a time."
+      "body": "Count yourself if you’ll leave a note. Free cards hold up to 30 signatures, with one unpublished card at a time."
     },
     {
       "id": "how-it-works",
@@ -79,7 +79,7 @@
   "faq": [
     {
       "question": "How many people can sign a free group card?",
-      "answer": "A free GroupCardMaker card holds up to 8 signatures. If you want to add your own message, save one of those spots for yourself."
+      "answer": "A free GroupCardMaker card holds up to 30 signatures. If you want to add your own message, save one of those spots for yourself."
     },
     {
       "question": "Which card link should I share?",
@@ -125,7 +125,7 @@
             "name": "How many people can sign a free group card?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A free GroupCardMaker card holds up to 8 signatures. If you want to add your own message, save one of those spots for yourself."
+              "text": "A free GroupCardMaker card holds up to 30 signatures. If you want to add your own message, save one of those spots for yourself."
             }
           },
           {

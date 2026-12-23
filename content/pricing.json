@@ -1,8 +1,8 @@
 {
   "title": "Group Card Maker Pricing | GroupCardMaker",
-  "description": "Compare group card maker plans for a coworker’s farewell. Collect up to 8 signatures on a free card and share it online. Signers don’t need an account.",
+  "description": "Compare group card maker plans for a coworker’s farewell. Collect up to 30 signatures on a free card and share it online. Signers don’t need an account.",
   "h1": "Group Card Pricing",
-  "heroText": "Only Free is available now. Collect up to 8 signatures on one unpublished card at a time. Paid plans are coming soon.",
+  "heroText": "Only Free is available now. Collect up to 30 signatures on one unpublished card at a time. Paid plans are coming soon.",
   "ctas": [
     {
       "label": "Create a free card",
@@ -84,7 +84,7 @@
   "faq": [
     {
       "question": "What can I do for free?",
-      "answer": "You can collect up to 8 signatures and share the finished card online. You can have one unpublished free card at a time."
+      "answer": "You can collect up to 30 signatures and share the finished card online. You can have one unpublished free card at a time."
     },
     {
       "question": "Can I print a free card or buy an upgrade?",
@@ -135,7 +135,7 @@
             "name": "What can I do for free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can collect up to 8 signatures and share the finished card online. You can have one unpublished free card at a time."
+              "text": "You can collect up to 30 signatures and share the finished card online. You can have one unpublished free card at a time."
             }
           },
           {
