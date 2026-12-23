@@ -2,7 +2,7 @@
   "title": "Free Online Group Card Maker | GroupCardMaker",
   "description": "Make a free group farewell card with GroupCardMaker. See what fits your group before inviting coworkers, then send one finished card.",
   "h1": "Online Group Card Maker",
-  "heroText": "Create a free farewell card for up to 30 people to sign. No account needed.",
+  "heroText": "Unlimited cards and signatures. Share a free online farewell card without an account.",
   "ctas": [
     {
       "label": "Create my card",
@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "Who’s signing?",
-      "body": "Count yourself if you’ll leave a note. Free cards hold up to 30 signatures, with one unpublished card at a time."
+      "body": "Choose a free design, name the recipient and invite everyone to sign."
     },
     {
       "id": "how-it-works",
@@ -54,7 +54,7 @@
     {
       "id": "delivery-and-limits",
       "title": "Hand over the finished card",
-      "body": "Publish with at least one note to fix the final version and free your slot. Closing signing alone doesn’t free it. Review all messages before publishing.",
+      "body": "Review all messages before publishing. You need at least one note. Publishing freezes the finished card.",
       "items": [
         {
           "title": "Send the reading link",
@@ -79,7 +79,7 @@
   "faq": [
     {
       "question": "How many people can sign a free group card?",
-      "answer": "A free GroupCardMaker card holds up to 30 signatures. If you want to add your own message, save one of those spots for yourself."
+      "answer": "New online cards have no signature limit. Create as many as you need. Anti-spam rate limits apply."
     },
     {
       "question": "Which card link should I share?",
@@ -125,7 +125,7 @@
             "name": "How many people can sign a free group card?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A free GroupCardMaker card holds up to 30 signatures. If you want to add your own message, save one of those spots for yourself."
+              "text": "New online cards have no signature limit. Create as many as you need. Anti-spam rate limits apply."
             }
           },
           {
