@@ -7,6 +7,13 @@ export async function cardsApi(request,env){
  const url=new URL(request.url),path=url.pathname,db=env.DB;
  if(!path.startsWith('/api/cards')&&path!='/api/_site/contact')return null;
  if(!db)return fail('storage_unavailable',503);
+ if(path==='/api/cards/feedback'){
+  if(request.method!=='POST'||request.headers.get('Origin')!==url.origin||request.headers.get('DNT')==='1'||request.headers.get('Sec-GPC')==='1')return fail('not_allowed',403);
+  const data=await request.json().catch(()=>null);
+  if(!['yes','no'].includes(data?.value)||Object.keys(data).length!==1)return fail('invalid_input');
+  await db.prepare('INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)').bind('evt_'+crypto.randomUUID().replaceAll('-','').slice(0,16),'book_199_'+data.value,'/keepsake/','{}',new Date().toISOString(),'').run();
+  return json({ok:true});
+ }
  const methods={'/api/cards':['POST'],'/api/_site/contact':['POST'],'/api/cards/sign':['GET','POST'],'/api/cards/manage':['GET','POST'],'/api/cards/print':['GET'],'/api/cards/recipient':['GET'],'/api/cards/recipient/receipt':['POST']};
  if(!methods[path])return fail('not_found',404);
  if(!methods[path].includes(request.method))return fail('method_not_allowed',405);
@@ -43,7 +50,9 @@ export async function cardsApi(request,env){
  if(!text(body.name,80)||!text(body.message,2000))return fail('invalid_input');if(link.status!=='open')return fail('card_closed',409);const id=crypto.randomUUID();try{const result=await db.prepare("INSERT INTO messages(id,card_id,contributor_hash,name,body) SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM cards WHERE id=? AND status='open' AND (capacity IS NULL OR (SELECT count(*) FROM messages WHERE card_id=?)<capacity))").bind(id,link.id,visitorHash,body.name.trim(),body.message.trim(),link.id,link.id).run();if(!result.meta.changes)return fail('card_full',409);}catch(e){if(String(e).includes('UNIQUE'))return fail('already_signed',409);throw e;}return saved({id,name:body.name.trim(),message:body.message.trim(),saved:true});}
  if(path==='/api/cards/manage'){
  await db.prepare('INSERT OR REPLACE INTO card_visitors VALUES(?,?,?,?)').bind(link.id,visitorHash,'manage',Date.now()+2592000000).run();
- if(request.method==='GET')return respond({id:link.id,recipient:link.recipient,cover:link.cover,status:link.status,messages:await messages(),capacity:link.capacity,print_allowed:!!link.print_allowed,receipt_confirmed:!!link.receipt_at});
+ if(request.method==='GET'){
+ const snapshot=link.status==='published'?await db.prepare('SELECT messages_json FROM snapshots WHERE card_id=?').bind(link.id).first():null;
+ return respond({id:link.id,recipient:link.recipient,cover:link.cover,status:link.status,messages:snapshot?JSON.parse(snapshot.messages_json):await messages(),capacity:link.capacity,print_allowed:!!link.print_allowed,receipt_confirmed:!!link.receipt_at});}
  if(body.confirmed!==true)return fail('confirmation_required',409);const action=body.action;if(!['remove_message','close','publish','rotate_link','delete'].includes(action))return fail('invalid_input');if(link.status==='published'&&['remove_message','close','publish'].includes(action))return fail('card_published',409);
  if(action==='delete'){await db.batch([db.prepare('DELETE FROM idempotency WHERE scope LIKE ?').bind('%'+link.id+'%'),db.prepare('DELETE FROM cards WHERE id=?').bind(link.id)]);return respond({status:'deleted',link:null});}
  if(action==='remove_message'){await db.prepare('DELETE FROM messages WHERE id=? AND card_id=?').bind(body.message_id||'',link.id).run();return saved({status:link.status,link:null});}

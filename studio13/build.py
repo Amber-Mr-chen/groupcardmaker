@@ -15,4 +15,4 @@ for script in ['pdf.js','studio.js']:
  html=html.replace('<script src="/'+script+'"></script>','<script>'+js+'</script>')
 html+='<!--'+''.join(x.read_text() for x in [*assets.glob('*.txt'),p/'jspdf-license.txt']).replace('--','- -')+'-->'
 headers={'content-type':'text/html; charset=utf-8','x-robots-tag':'noindex, nofollow','cache-control':'no-store','content-security-policy':"default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; frame-ancestors 'none'; form-action 'none'; script-src "+' '.join(hashes)}
-(root/'demo.mjs').write_text('const html='+json.dumps(html,ensure_ascii=False)+';export default {fetch(){return new Response(html,{headers:'+json.dumps(headers)+'})}}')
+(root/'demo.mjs').write_text('const html='+json.dumps(html,ensure_ascii=False)+';export default {fetch(request){const headers='+json.dumps(headers)+''';if(request && new URL(request.url).pathname==='/keepsake/private/')headers['content-security-policy']=headers['content-security-policy'].replace("frame-ancestors 'none'","frame-ancestors 'self'");return new Response(html,{headers})}}''')

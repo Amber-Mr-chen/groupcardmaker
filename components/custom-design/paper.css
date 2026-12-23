@@ -80,4 +80,27 @@ body:has(#main.ac){--paper:#fff9ef;--ink:#422d24;--muted:#715246;--accent:#ad382
 }
 .ac .home-reading .ss-section > .ss-container:has(> .ss-body) { max-width:80ch; width:100%; justify-self:center; }
 .ac .home-reading .ss-section > .ss-container > .ss-body { width:100%; margin-inline:0; }
-@media print { body * { visibility:hidden !important; } [data-published-card], [data-published-card] * { visibility:visible !important; } [data-published-card] { position:absolute; inset:0; width:100%; } .card-export, .receipt-action, .reader-input { display:none !important; } }
+@media print {
+ body:has([data-recipient-preview]:not([open])) *{visibility:hidden!important}
+ body:has([data-published-card],[data-recipient-preview][open]) :is([data-published-card],[data-recipient-preview][open]){display:block!important;width:100%;margin:0;padding:0;border:none}
+ body:has([data-published-card],[data-recipient-preview][open]) *:has([data-published-card],[data-recipient-preview][open]){display:block!important;margin:0!important;padding:0!important;overflow:visible!important;height:auto!important;max-height:none!important}
+ :is(body,body *):has([data-published-card],[data-recipient-preview][open]) > :not([data-published-card],[data-recipient-preview][open],:has([data-published-card],[data-recipient-preview][open])){display:none!important}
+ [data-recipient-preview] summary,.card-export,.receipt-action,.reader-input{display:none!important}
+ .online13 blockquote,.book13{break-inside:avoid}
+}
+@media screen {
+ #main .workspace.studio .gSample .online13{width:100%;margin:0}
+ #main .workspace.studio .gSample .book13{width:min(86%,242px)}
+ #main .workspace.studio .gSample .online13 blockquote{margin:10px auto 0;padding:10px 14px;background:#fffdf6;border-radius:10px;font-size:15px;line-height:1.4;max-width:390px}
+ #main .workspace.studio .gSample .online13 cite{font-size:14px}
+ #main .workspace.studio .gSample .book13 small{font-size:3.6cqw}
+ #main .workspace.studio .studioRow select{width:100%;max-width:none}
+}
+@media screen and (min-width:901px){
+ #main.ac .workspace.studio.ss-full{align-items:stretch}
+ #main .workspace.studio>div:first-child{align-self:stretch}
+ #main .workspace.studio #tool>.ss-tool-part{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+ #main .workspace.studio>div:first-child>[data-capability],#main .workspace.studio #tool{height:100%}
+ #main .workspace.studio #tool{display:flex;flex-direction:column;justify-content:center;margin:0;box-sizing:border-box}
+ #main .workspace.studio .gSample{justify-content:center}
+}

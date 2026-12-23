@@ -29,10 +29,10 @@ const primary = {
 
  skip: "Skip to content", menu: "Menu", createTitle: "Create your group card", groupSize: "Expected signatures", recipientHint: "Who is the card for?", needRecipient: "Add a recipient name", plus: "Personal", expected: "expected signatures", saving: "Saving your card…", shareWarning: "Anyone with this link can sign and forward it to others.", copySigning: "Copy signing link", openManagement: "Open card management", managementWarning: "Save your private management link before you leave. Never share it. Anyone with it can control this card.", copyError: "Could not copy. Select the link and copy it manually.", more: "More options",
 
-  activeCard: "You can have only one unpublished free card at a time. Use the private management link you saved to open your existing card on the management page:",
-  publishFirst: "When you’re ready, publish that card before creating another.",
+  activeCard: "Use your private management link to open your existing card.",
+  publishFirst: "Keep that link private.",
   createRate: "Too many card requests. Please wait and try again later.",
-  createInvalid: "Check the recipient name, expected signatures (1–50), cover and optional prompt (up to 500 characters), then submit again.",
+  createInvalid: "Check the recipient name, cover and optional prompt (up to 500 characters), then submit again.",
   createNetwork: "We lost contact with the card service. Your card may already exist. Check your connection, then try again on this page without changing your details.",
   copyPrivate: "Copy private management link",
   privateCopied: "Private link copied. Save it somewhere safe, not in the group chat.",

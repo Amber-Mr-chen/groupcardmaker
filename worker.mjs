@@ -222,6 +222,9 @@ export default {
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
+    const pageUrl = new URL(request.url);
+    if (pageUrl.hostname !== 'groupcardmaker.online' || /^\/(manage|sign|card)(\/|$)/.test(pageUrl.pathname)) headers.set('X-Robots-Tag','noindex, nofollow');
+    if (/^\/(manage|sign|card)(\/|$)/.test(pageUrl.pathname)) headers.set('Cache-Control','private, no-store');
     // The assets layer answers a miss (404) with no Content-Type header at
     // all. Paired with the nosniff header this worker always sets, firefox
     // reports any such script/style miss as `blocked due to MIME type ("")
