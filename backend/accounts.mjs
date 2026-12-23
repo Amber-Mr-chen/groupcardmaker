@@ -14,8 +14,9 @@ export async function accountsApi(request,env){
  try{
  const body=await request.json();
  if(!['/','/pricing/','/about/','/contact/','/privacy/','/cookies/','/terms/','/refund/','/refunds/'].includes(body.path)||
-    !['page_view','cta_click','task_start','task_complete','task_error','tool_start','tool_success','tool_error','tool_result','result_view','paywall_view','pricing_view','stylesheet_error','stylesheet_recovered'].includes(body.name))return json({error:'invalid_input'},400);
+    !['page_view','export','cta_click','task_start','task_complete','task_error','tool_start','tool_success','tool_error','tool_result','result_view','paywall_view','pricing_view','stylesheet_error','stylesheet_recovered'].includes(body.name))return json({error:'invalid_input'},400);
  const props={},sid='';
+ if(body.name==='page_view'&&body.props?.entrance===true)props.entrance=true;
  if(request.headers.get('x-shipsite-probe')==='1'||request.headers.has('x-shipsite-qa-visit'))props.probe=1;
  if(db)await db.prepare('INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)').bind('evt_'+crypto.randomUUID().replaceAll('-','').slice(0,16),body.name.slice(0,80),body.path.slice(0,300),JSON.stringify(props),new Date().toISOString(),sid).run();return json({ok:true});}catch{return json({error:'invalid_input'},400);}
  }
