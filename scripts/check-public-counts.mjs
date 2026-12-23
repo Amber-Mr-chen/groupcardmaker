@@ -39,3 +39,21 @@ for(const [index,name] of ['pageview','card_created','pageview'].entries()) {
 for(const [,init] of calls){assert.equal(init.credentials,'omit');assert.equal(init.referrerPolicy,'no-referrer');}
 assert.doesNotMatch(JSON.stringify(calls),/private|shipsite_project/i);
 console.log('Public counts: consent, privacy, route isolation and deduplication passed');
+
+// Check the first-party sink independently of the external analytics bridge.
+const {accountsApi} = await import('../backend/accounts.mjs');
+const rows = [];
+const DB = {prepare:()=>({bind:(...values)=>({run:async()=>rows.push(values)})})};
+for (const [name, entrance, expected] of [
+  ['page_view', true, {entrance:true}], ['page_view', false, {}], ['export', true, {}]
+]) {
+  const request = new Request('https://example.org/api/_site/events', {
+    method:'POST', body:JSON.stringify({name,path:'/',props:{entrance,recipient:'Private'}})
+  });
+  assert.equal((await accountsApi(request,{DB})).status,200);
+  const [id,event,path,props] = rows.pop();
+  assert.match(id,/^evt_[a-f0-9]{16}$/);
+  assert.equal(event,name);
+  assert.equal(path,'/');
+  assert.deepEqual(JSON.parse(props),expected);
+}
