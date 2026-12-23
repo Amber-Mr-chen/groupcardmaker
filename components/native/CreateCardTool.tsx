@@ -1,5 +1,6 @@
 "use client";
 import {Album,designs} from "../custom-design/Album";
+import {covers13,coverLabels} from '../custom-design/Cover13';
 import "../custom-design/studio.css";
 import "../custom-design/resume.css";
 import {homeCreated} from "../Analytics";
@@ -9,15 +10,15 @@ import { ToolFrame, Field, Fields, PrimaryAction } from "@/components/Layout";
 import {Voices} from '../custom-design/Paper';
 import {cardLink,PrivateLink,ResumeCard} from './PrivateLink';
 export function CreateCardTool({s,title,intro}:{intro?:string,title:string,s:Record<string,string>}) {
- const [recipient,setRecipient]=useState("");const [size,setSize]=useState("8");const [cover,setCover]=useState("warm");const [prompt,setPrompt]=useState("");const [state,setState]=useState<"idle"|"working"|"success"|"error">("idle");const [error,setError]=useState("");const [result,setResult]=useState<{signingUrl:string;managementUrl:string}|null>(null);const [copied,setCopied]=useState(false);
+ const [recipient,setRecipient]=useState("");const [size,setSize]=useState("");const [cover,setCover]=useState("riviera");const [prompt,setPrompt]=useState("");const [state,setState]=useState<"idle"|"working"|"success"|"error">("idle");const [error,setError]=useState("");const [result,setResult]=useState<{signingUrl:string;managementUrl:string}|null>(null);const [copied,setCopied]=useState(false);
  const pending=useRef(false);
  const retry=useRef<{body:string;key:string}|null>(null);
  const [privateNotice,setPrivateNotice]=useState("");
  function fail(message:string){setError(message);setState("error");}
  const hasRecipient=recipient.trim().length>0;
  function focusRecipient(){document.getElementById("recipient")?.focus();}
- const invalid=!Number.isInteger(Number(size))||Number(size)<1||Number(size)>50;
- const over=!invalid&&Number(size)>30;
+ const invalid=false;
+ const over=false;
  function editSize(){document.getElementById('field-groupSize')?.focus()}
  async function create(){
   if(pending.current||state==="working"||result)return;
@@ -26,7 +27,7 @@ export function CreateCardTool({s,title,intro}:{intro?:string,title:string,s:Rec
   pending.current=true;
   setState("working");setError("");
   try{
-   const body=JSON.stringify({recipient,groupsize:Number(size),cover,prompt,funding:"free"});
+   const body=JSON.stringify({recipient,cover,prompt,funding:"free"});
    // Keep only this mounted form’s last request for an uncertain delivery.
    if(retry.current?.body!==body)retry.current={body,key:crypto.randomUUID()};
    const response=await fetch("/api/cards",{
@@ -62,13 +63,14 @@ export function CreateCardTool({s,title,intro}:{intro?:string,title:string,s:Rec
  return <><div className="studioTitle">
  <h1>{title}</h1><div className="headline">Make a farewell card <em>together.</em></div>
  <p>{intro}</p></div><div className="workspace ss-full studio"><div>
- <div data-capability="create-card" data-operation="tool-spec" data-state={state} data-error={state==="error"?"create_failed":undefined}><ToolFrame id="tool" state={state}><div className="ss-tool-part">{!result&&<><Fields><Field label={s.recipient} htmlFor="recipient"><input id="recipient" onKeyDown={e=>{if(e.key==="Enter"&&!e.nativeEvent.isComposing){e.preventDefault();if(!e.repeat)void create();}}} disabled={state==="working"||!!result} data-tool-input="recipient" value={recipient} onChange={e=>setRecipient(e.target.value)} maxLength={80} placeholder={s.recipientHint}/></Field><Field label={s.groupSize} htmlFor="field-groupSize"><input id="field-groupSize" disabled={state==="working"||!!result} data-tool-input="groupsize" onKeyDown={e=>{if(e.key==="Enter"&&!e.repeat)void create()}} type="number" min={1} max={50} value={size} onChange={e=>{setSize(e.target.value);if(error&&error!==s.activeCard){setError("");setState("idle");}}}/></Field></Fields>
+ <div data-capability="create-card" data-operation="tool-spec" data-state={state} data-error={state==="error"?"create_failed":undefined}><ToolFrame id="tool" state={state}><div className="ss-tool-part">{!result&&<>
+ <Fields><Field label={s.recipient} htmlFor="recipient"><input id="recipient" onKeyDown={e=>{if(e.key==="Enter"&&!e.nativeEvent.isComposing){e.preventDefault();if(!e.repeat)void create();}}} disabled={state==="working"||!!result} data-tool-input="recipient" value={recipient} onChange={e=>setRecipient(e.target.value)} maxLength={80} placeholder={s.recipientHint}/></Field></Fields>
  {error&&<p role="alert">{error}{error===s.activeCard&&<> <a href="/manage/">{s.openManagement}</a>. {s.publishFirst}</>}</p>}
- <div className="studioPick"><div className="studioRow"><select aria-label="Cover" id="field-cover" data-tool-input="cover" required disabled={locked} value={cover} onChange={e=>setCover(e.target.value)}>{designs.map(([id,name],i)=><option value={id} key={id}>{['Warm','Sage','Navy'][i]||name}</option>)}</select><a href="#designs">View all 12 designs ↓</a></div><div className="studioQuick">{designs.slice(0,3).map(([id],i)=><button key={id} type="button" disabled={locked} aria-pressed={cover===id} onClick={()=>setCover(id)}><img alt="" src={`/ac/look-${i}.webp`}/>{['Warm','Sage','Navy'][i]}</button>)}</div></div>
- <div className="capacity" role="status" data-plan-match>{invalid?"Enter a whole number from 1 to 50.":over?<>You’re expecting {Number(size)} signatures. Free cards hold 30. Larger groups need a paid plan. Paid plans aren’t available yet. <a href="/pricing/" target="_blank" rel="noopener noreferrer">View plans</a></>:"Free cards support up to 30 signatures. One unpublished card at a time. Publishing frees your slot."}</div>
+ <div className="studioPick"><div className="studioRow"><select aria-label="Cover" id="field-cover" data-tool-input="cover" required disabled={locked} value={cover} onChange={e=>setCover(e.target.value)}>{covers13.map((id,i)=><option value={id} key={id}>{coverLabels[i]}</option>)}</select></div><div className="studioQuick">{covers13.map((id,i)=><button key={id} type="button" disabled={locked} aria-pressed={cover===id} onClick={()=>setCover(id)}><img alt="" src={`/ac/studio-${i}.webp`}/>{coverLabels[i]}</button>)}</div></div>
+ <div className="capacity" role="status" data-plan-match>Unlimited free cards and signatures. Five new cards per hour per browser to prevent spam.</div>
  {over||invalid?<PrimaryAction onClick={editSize}>Edit signature count</PrimaryAction>:hasRecipient ? <PrimaryAction data-tool-action="run" data-jtbd-action aria-disabled={state==="working"} onClick={()=>void create()}>{state==="working"?s.creating:s.create}</PrimaryAction>
  : <PrimaryAction onClick={focusRecipient}>{s.addRecipient}</PrimaryAction>}
- {!locked&&!hasRecipient&&!invalid&&!over&&<button type="button" className="try-card" data-shipsite-example onClick={()=>{setError("");setRecipient(s.exampleRecipient);setCover("sage");setState("idle")}}>{s.tryCard}</button>}
+ {!locked&&!hasRecipient&&<button type="button" className="try-card" data-shipsite-example onClick={()=>{setError("");setRecipient(s.exampleRecipient);setCover("meadow");setState("idle")}}>{s.tryCard}</button>}
  <ResumeCard/>
  {state==="working"&&<p role="status">{s.saving}</p>}
  </>}

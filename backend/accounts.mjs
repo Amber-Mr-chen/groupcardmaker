@@ -44,7 +44,7 @@ export async function accountsApi(request,env){
  headers.append('Set-Cookie',`${proofCookie(state)}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
  headers.append('Set-Cookie',`gcm_session=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000`);headers.append('Set-Cookie','shipsite_session_hint=1; Path=/; Secure; SameSite=Lax; Max-Age=2592000');return new Response(null,{status:302,headers});
  }
- if(path==='/api/pay/plan')return json({tier:'free',free_active_limit:1,free_capacity:30,team_remaining:0,reset_at:null,paid_until:null,plans:{free:{capacity:30,active_cards:1,print:false},single:{capacity:100,print:true,price_usd:4.99},team_monthly:{capacity:100,cards_per_period:5,reset_period:'month',rollover:false,print:true,price_usd:22.45},team_yearly:{capacity:100,cards_per_period:5,reset_period:'month',rollover:false,print:true,price_usd:224.50}},billing_ready:false});
+ if(path==='/api/pay/plan')return json({tier:'free',free_active_limit:null,free_capacity:null,team_remaining:0,reset_at:null,paid_until:null,plans:{free:{capacity:null,active_cards:null,unlimited:true,designs:3,print:false},keepsake:{designs:12,proposed_price_usd:4.99,preview_only:true}},billing_ready:false});
  if(path==='/api/pay/status')return json({keysBound:false,mode:env.SHIPSITE_ENVIRONMENT==='production'?'live':'test',project:env.SHIPSITE_PROJECT_ID,products:[]});
  if(path==='/api/pay/webhook')return json({error:'waffo_not_connected'},503);
  if(path==='/api/pay/return')return Response.redirect(url.origin+'/manage/',302);

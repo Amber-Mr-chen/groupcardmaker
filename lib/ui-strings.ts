@@ -19,7 +19,7 @@
 const primary = {
  billingMonthly: "Monthly", billingYearly: "Yearly", billingPeriod: "Team billing period", annualTerms: "Save 17% · Billed $224.50 yearly", choosePlan: "Choose this plan",
  comingSoon: "Coming soon", checkoutUnavailable: "Paid checkout is not connected yet. You can still create and send a free card.",
- freeCapacity: "Free cards hold 30 signatures", contactSupport: "Contact support",
+ freeCapacity: "Unlimited signatures on new cards", contactSupport: "Contact support",
  aboutFlow: "How a shared card comes together", aboutCreate: "Create", aboutSign: "Sign", aboutPublish: "Publish",
  contactSubject: "Subject", contactRate: "Too many messages. Try again in an hour.", contactEmail: "Reply email", contactMessage: "How can we help?", contactSubmit: "Send message", contactSending: "Sending message…", contactSaved: "Your message was stored. We will reply to the email you supplied.", contactFailed: "Your message could not be stored. Please try again; your text is still here.", contactInvalid: "Enter a valid reply email and a message before sending.",
 
