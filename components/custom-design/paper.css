@@ -80,3 +80,4 @@ body:has(#main.ac){--paper:#fff9ef;--ink:#422d24;--muted:#715246;--accent:#ad382
 }
 .ac .home-reading .ss-section > .ss-container:has(> .ss-body) { max-width:80ch; width:100%; justify-self:center; }
 .ac .home-reading .ss-section > .ss-container > .ss-body { width:100%; margin-inline:0; }
+@media print { body * { visibility:hidden !important; } [data-published-card], [data-published-card] * { visibility:visible !important; } [data-published-card] { position:absolute; inset:0; width:100%; } .card-export, .receipt-action, .reader-input { display:none !important; } }
