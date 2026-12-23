@@ -1,3 +1,5 @@
+'use client';
+import { useState, useEffect } from 'react';
 import type { NativeRouteProps } from './registry';
 import { Section, Faq } from '@/components/Layout';
 import { SiteHeader, SiteFooter } from '@/components/site/SiteChrome';
@@ -46,6 +48,19 @@ function Offers({ content, config }: NativeRouteProps) {
     };
   });
   const [free, single, monthly, annual] = plans;
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    fetch('/api/pay/status', {cache: 'no-store'}).then(r => r.ok ? r.json() : null)
+      .then(status => setReady(status?.keysBound === true && status.ready !== false && ['live','test'].includes(status.mode)))
+      .catch(() => setReady(false));
+  }, []);
+  function checkout(id: string, label: string) {
+    return <a data-shipsite-checkout="true" data-product={id}
+      href={ready ? `/api/pay/checkout?plan=${id}` : undefined}
+      aria-disabled={!ready} className={ready ? undefined : styles.soon}>
+      {ready ? label : s.comingSoon}
+    </a>;
+  }
   const benefits = [
     ['1 active card', 'Up to 8 signatures', 'Share online'],
     ['1 card', 'Up to 50 signatures', 'Printable copy'],
@@ -73,7 +88,10 @@ function Offers({ content, config }: NativeRouteProps) {
           </div>
         </div> : <p className={styles.detail}>{i === 0 ? 'For a quick group greeting. No sign-in required.' : 'For a larger group and a printed keepsake. Pay once.'}</p>}
         <ul>{benefits[i].map(text => <li key={text}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M2 8l4 4 8-9" stroke="#ad3828" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg>{text}</li>)}</ul>
-        {i === 0 ? <a href="/#tool">{content.ctas?.[0]?.label} <span aria-hidden="true">→</span></a> : <span className={styles.soon}>{s.comingSoon}</span>}
+        {i === 0 ? <a href="/#tool">{content.ctas?.[0]?.label} <span aria-hidden="true">→</span></a> : i === 1 ? checkout('single', 'Get Single Card') : <>
+          <div className={styles.year}>{checkout('team-annual', 'Get Team yearly')}</div>
+          <div className={styles.month}>{checkout('team', 'Get Team monthly')}</div>
+        </>}
       </article>)}
     </div>
     <p className={styles.tax}>Prices in USD. Any applicable tax will be shown at checkout.</p>
