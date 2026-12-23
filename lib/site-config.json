@@ -1283,9 +1283,9 @@
       "Use the recipient link to display the published card with all approved signed messages and record an optional explicit receipt confirmation."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1453,12 +1453,6 @@
   "footerNote": "GroupCardMaker is an independent site run by its owner. It is not affiliated with other similarly named group-card services.",
   "attribution": false,
   "contactEmail": "hello@groupcardmaker.online",
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-BBBCL5HK3F",
     "clarity": "zuu71tp41e",
