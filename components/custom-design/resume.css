@@ -1,0 +1,13 @@
+#main .studio .ss-fields, #main .studio .studioRow {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}
+#main .studio .ss-fields .ss-field {display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}
+#main .studio .ss-fields .ss-field-control {width:100%;min-width:0}
+#main .studio .studioRow select {width:100%;box-sizing:border-box}
+#main .studio .studioRow a {text-align:center;white-space:normal}
+#main .studio .resumeCard {text-align:center;color:#873826;font-size:14px}
+#main .studio .resumeCard summary {padding:10px 0}
+#main .studio .resumeCard form {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;text-align:left;padding:12px;border:1px solid #ddc8b2;border-radius:12px;background:#fffaf3}
+#main .studio .resumeCard :is(label,p) {grid-column:1/-1;margin:0;color:#542d21;font-size:14px}
+#main .studio .resumeCard input {min-width:0;width:100%;box-sizing:border-box;border:1px solid #a98772;border-radius:8px;padding:8px;font-size:16px;background:white;color:#41251a}
+#main .studio .resumeCard button {background:#873826;color:white;border:none;border-radius:8px;min-height:44px;padding:8px 12px;cursor:pointer;font:600 14px 'DM Sans',sans-serif}
+#main .studio .resumeCard button+button {background:transparent;color:#873826;text-decoration:underline}
+#main .studio .resumeCard :focus-visible {outline:3px solid #205844;outline-offset:2px}

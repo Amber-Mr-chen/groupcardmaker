@@ -1,12 +1,13 @@
 "use client";
 import {Album,designs} from "../custom-design/Album";
 import "../custom-design/studio.css";
+import "../custom-design/resume.css";
 import {homeCreated} from "../Analytics";
 import {track} from "@/lib/shipsite-events";
 import { useRef, useState } from "react";
 import { ToolFrame, Field, Fields, PrimaryAction } from "@/components/Layout";
 import {Voices} from '../custom-design/Paper';
-import {cardLink,PrivateLink} from './PrivateLink';
+import {cardLink,PrivateLink,ResumeCard} from './PrivateLink';
 export function CreateCardTool({s,title,intro}:{intro?:string,title:string,s:Record<string,string>}) {
  const [recipient,setRecipient]=useState("");const [size,setSize]=useState("8");const [cover,setCover]=useState("warm");const [prompt,setPrompt]=useState("");const [state,setState]=useState<"idle"|"working"|"success"|"error">("idle");const [error,setError]=useState("");const [result,setResult]=useState<{signingUrl:string;managementUrl:string}|null>(null);const [copied,setCopied]=useState(false);
  const pending=useRef(false);
@@ -68,7 +69,7 @@ export function CreateCardTool({s,title,intro}:{intro?:string,title:string,s:Rec
  {over||invalid?<PrimaryAction onClick={editSize}>Edit signature count</PrimaryAction>:hasRecipient ? <PrimaryAction data-tool-action="run" data-jtbd-action aria-disabled={state==="working"} onClick={()=>void create()}>{state==="working"?s.creating:s.create}</PrimaryAction>
  : <PrimaryAction onClick={focusRecipient}>{s.addRecipient}</PrimaryAction>}
  {!locked&&!hasRecipient&&!invalid&&!over&&<button type="button" className="try-card" data-shipsite-example onClick={()=>{setError("");setRecipient(s.exampleRecipient);setCover("sage");setState("idle")}}>{s.tryCard}</button>}
- <details className="reopen"><summary>Already started? Manage a card</summary><PrivateLink/></details>
+ <ResumeCard/>
  {state==="working"&&<p role="status">{s.saving}</p>}
  </>}
  {result&&<div data-tool-output data-state="success" role="status"><h2>{s.ready}</h2><p>Free card for <bdi>{recipient.trim()}</bdi></p><strong>Share with signers</strong><Field label={s.signingLink} htmlFor="field-signingLink"><input id="field-signingLink" readOnly value={result.signingUrl}/></Field><p>{s.shareWarning}</p><button className="ss-primary" onClick={async()=>{setPrivateNotice("");setError("");try{await navigator.clipboard.writeText(result.signingUrl);setCopied(true);track("export",{format:"signing_link"});}catch{setError(s.copyError);}}}>{copied?s.copied:s.copySigning}</button>{error&&<p role="alert">{error}</p>}

@@ -7,6 +7,31 @@ export function cardLink(value:unknown,role:'sign'|'manage'){
 }
 const key='remembered-card';
 function read(){try{return cardLink(sessionStorage.getItem(key),'manage')}catch{return null}}
+export function ResumeCard(){
+ const [saved,setSaved]=useState<string|null>(null);
+ const [error,setError]=useState('');
+ useEffect(()=>{
+  const refresh=()=>setSaved(read());
+  refresh();window.addEventListener('pageshow',refresh);
+  return ()=>window.removeEventListener('pageshow',refresh);
+ },[]);
+ if(saved)return <div className="resumeCard"><button type="button" onClick={()=>location.assign(saved)}>Continue my card →</button>
+  <button type="button" onClick={()=>{try{forget(saved);setSaved(null)}catch{setError('Close this tab to remove the shortcut.')}}}>Remove shortcut</button>
+  {error&&<p role="alert">{error}</p>}</div>;
+ return <details className="resumeCard" onToggle={e=>{if(!e.currentTarget.open){e.currentTarget.querySelector('input')!.value='';setError('')}}}>
+  <summary>Manage an existing card</summary>
+  <form onSubmit={e=>{e.preventDefault();const field=e.currentTarget.querySelector('input')!;
+   const url=cardLink(field.value.trim(),'manage');
+   if(!url){setError('Use the private management link you saved when you created the card.');field.focus();return}
+   field.value='';location.assign(url);
+  }}>
+   <label htmlFor="resume-link">Paste your private management link</label>
+   <input id="resume-link" autoComplete="off" autoCapitalize="none" spellCheck={false} inputMode="url" required aria-invalid={!!error} onChange={()=>setError('')}/>
+   <button type="submit">Open card</button>
+   {error&&<p role="alert">{error}</p>}
+  </form>
+ </details>;
+}
 export function forget(url:string){if(read()===cardLink(url,'manage'))sessionStorage.removeItem(key)}
 export function PrivateLink({url,open}:{url?:string;open?:(url:string)=>void}){
  const [saved,setSaved]=useState<string|null>(null),[failed,setFailed]=useState(false);
