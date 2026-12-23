@@ -1,13 +1,15 @@
 # Card studio handoff
 
-Reviewed Git revision `2d1c8b82795b84c17310ffa0e8138463d1bbc0c1`. Production status requires separate verification.
+Reviewed Git revision `6c23dbe3c6d89df5abb5469f7eedb00059d79e9c`. Production status requires separate verification.
 
-New cards use the unlimited free tier with three fixed covers and no plan-count or signature-count limit. Apply anti-spam request limits separately. Existing cards retain their legacy settings and cover IDs. Keep the three shortcuts and the full twelve-design gallery linked to one cover selection. Keep sign-in and checkout on hold. The Keepsake page is a local preview with a proposed $4.99 price, not a live product.
+New cards use the unlimited free tier with three fixed covers and no plan-count or signature-count limit. Apply anti-spam request limits separately. Existing cards retain their legacy settings and cover IDs. Use only Riviera, Meadow and Orbit for new online cards. Keep the twelve-design gallery in Keepsake only. Published messages load locally through Manage. Keep sign-in and checkout on hold. Downloads are free during testing. $1.99 is an optional survey price. Use NEXT_PUBLIC_BUILD_ENV=production and NEXT_PUBLIC_SITE_URL=https://groupcardmaker.online for production builds. Index only home and pricing. Rebuild studio13/build.py and verify qa-layout14.cjs, qa-flow14.mjs and qa-new-free.mjs before release.
 
 ## Files changed since the pilot began
 
+- `app/[...path]/page.tsx`
 - `backend/accounts.mjs`
 - `backend/cards.mjs`
+- `components/PageRenderer.tsx`
 - `components/custom-design/Album.tsx`
 - `components/custom-design/Cover13.tsx`
 - `components/custom-design/cover13.css`
@@ -15,14 +17,20 @@ New cards use the unlimited free tier with three fixed covers and no plan-count 
 - `components/custom-design/resume.css`
 - `components/custom-design/studio.css`
 - `components/native/CreateCardTool.tsx`
+- `components/native/Farewell.tsx`
 - `components/native/ManageCardTool.tsx`
 - `components/native/PricingPage.tsx`
 - `components/native/PrivateLink.tsx`
 - `components/native/ReadCardTool.tsx`
+- `components/native/farewell.css`
 - `components/native/plans13.css`
 - `content/home.json`
 - `content/pricing.json`
+- `content/privacy.json`
+- `content/refunds.json`
+- `content/terms.json`
 - `front.mjs`
+- `front.toml`
 - `lib/site-config.json`
 - `lib/ui-strings.ts`
 - `public/ac/look-0.webp`
@@ -49,5 +57,16 @@ New cards use the unlimited free tier with three fixed covers and no plan-count 
 - `public/ac/studio-7.webp`
 - `public/ac/studio-8.webp`
 - `public/ac/studio-9.webp`
+- `qa-flow14.mjs`
+- `qa-layout14.cjs`
+- `qa-new-free.mjs`
 - `studio13/build.py`
 - `studio13/demo.mjs`
+- `studio13/jackets.js`
+- `studio13/site/index.html`
+- `studio13/site/jspdf-license.txt`
+- `studio13/site/pdf.js`
+- `studio13/site/studio.css`
+- `studio13/site/studio.js`
+- `studio13/workspace.css`
+- `worker.mjs`
