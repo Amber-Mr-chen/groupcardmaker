@@ -5,6 +5,7 @@
   "heroText": "This page states the cookie policy for GroupCardMaker. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
+    {"id":"account-cookies","title":"Optional sign-in","body":"Google sign-in uses a temporary verification cookie for up to 10 minutes. A secure session cookie and a sign-in indicator last up to 30 days or until you sign out. You can make and sign cards without a Google account."},
     {
       "id": "cookies",
       "title": "Cookies",
