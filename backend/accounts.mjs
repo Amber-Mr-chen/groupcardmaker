@@ -281,7 +281,10 @@ export async function accountsApi(request, env) {
     });
   if (path === "/api/pay/status")
     return json({
-      keysBound: Boolean(env.PAYMENT_MERCHANT_ID && env.PAYMENT_PRIVATE_KEY),
+      keysBound: env.SHIPSITE_ENVIRONMENT === 'production'
+        ? Boolean(env.PAYMENT_MERCHANT_ID && env.PAYMENT_PRIVATE_KEY)
+        : Boolean(env.PAYMENT_TEST_MERCHANT_ID && env.PAYMENT_TEST_PRIVATE_KEY),
+      storeConfigured: Boolean(env.WAFFO_STORE_ID),
       billing_ready: false,
       checkoutEnabled: false,
       webhookEnabled: false,
