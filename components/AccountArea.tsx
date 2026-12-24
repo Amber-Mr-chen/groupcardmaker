@@ -104,7 +104,9 @@ export function useAccount(): Account {
     if (current.status === "loading") void refreshAccount();
     const restored = (event: PageTransitionEvent) => { if (event.persisted) void refreshAccount(); };
     window.addEventListener("pageshow", restored);
-    return () => window.removeEventListener("pageshow", restored);
+    const focus = () => { void refreshAccount(); };
+    window.addEventListener('focus',focus);
+    return () => {window.removeEventListener('focus',focus);window.removeEventListener("pageshow", restored)};
   }, []);
   return account;
 }
@@ -178,7 +180,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const [here, setHere] = useState("/");
   const menuId = useId();
   const root = useRef<HTMLDivElement | null>(null);
-  useEffect(() => { setHere(`${window.location.pathname}${window.location.search}`); }, []);
+  useEffect(() => { setHere(window.location.pathname); }, []);
   useEffect(() => {
     if (!open) return;
     const away = (event: MouseEvent) => { if (!root.current?.contains(event.target as Node)) setOpen(false); };
@@ -194,7 +196,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {ready
-          ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
+          ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} target={here==='/'?'_blank':'_self'} rel="noopener noreferrer" title="Sign in with Google" data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
           : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
       </div>
     );

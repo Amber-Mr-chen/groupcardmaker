@@ -5,6 +5,7 @@
   "heroText": "This policy explains how GroupCardMaker handles information when you make, sign or open a group card, buy a plan or contact support.",
   "ctas": [],
   "sections": [
+    {"id":"google-account","title":"Optional Google sign-in","body":"When you sign in, we store your Google account ID, verified email, name and profile picture URL to identify your account and display your profile. Sign out from the account menu. Signing in does not back up your cards or photos. Keep your private management link."},
     {
       "id": "information-we-use",
       "title": "Information we use",
