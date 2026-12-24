@@ -916,7 +916,7 @@
       "id": "create-card",
       "route": "/",
       "title": "Create my card",
-      "jtbd": "Use a recipient name, expected group size and cover to show the matching plan and sample, then create a shared card with separate signing and management links.",
+      "jtbd": "Preview twelve designs, create a free online card with separate signing and management links, or personalize a keepsake on the homepage.",
       "inputs": [
         {
           "id": "recipient",
@@ -1263,7 +1263,7 @@
     "requiresCapability": true,
     "requiredCapabilityOperations": [],
     "toolPromises": [
-      "Use a recipient name, expected group size and cover to show the matching plan and sample, then create a shared card with separate signing and management links.",
+      "Preview twelve designs, create a free online card with separate signing and management links, or personalize a keepsake on the homepage.",
       "Use a valid signing link to save a contributor’s name and message to the shared card without sign-in, subject to open status and capacity.",
       "Use a management link to review, moderate and publish the signed card as a fixed snapshot with a separate recipient link, and print it when entitled.",
       "Use the recipient link to display the published card with all approved signed messages and record an optional explicit receipt confirmation."

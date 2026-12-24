@@ -37,7 +37,8 @@ const { chromium } = require("playwright"),
       if (page === "pricing/")
         assert((await p.innerText("body")).includes("$1.99"));
       if (page === "") {
-        assert.equal(await p.locator(".studioShelf button").count(), 0);
+        await p.waitForSelector('#gallery button');
+        assert.equal(await p.locator("#gallery button").count(), 12);
         assert.equal(await p.locator(".studioQuick button").count(), 3);
       }
       for (let width of [320, 390, 768, 860, 1024, 1440]) {

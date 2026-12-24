@@ -1,5 +1,6 @@
 "use strict";
-const $ = (s) => document.getElementById(s),
+const home = !!document.getElementById('farewellStudio'),
+  $ = (s) => document.getElementById(home && s==='who'?'recipient':s),
   W = 768,
   H = 1024;
 let notes = [
@@ -28,7 +29,7 @@ let notes = [
     "Keep the tiny cactus. It’s survived three offices with us and I’m sure it’s ready for another adventure.",
   ],
 ];
-let paid = location.hash !== "free",
+let paid = home ? location.hash === '#book' : location.hash !== '#free',
   choice = [0, 0],
   page = 0,
   pages = [],
@@ -49,7 +50,7 @@ const themes = [
   ["Tulips", "#f6e3ef", "#472556", "#983657"],
   ["Aurora", "#193747", "#fff9e6", "#a5ead0"],
 ];
-const who = () => $("who").value.trim() || "You",
+const who = () => $("who").value.trim() || (home?'Sarah':'You'),
   team = () => $("team").value.trim() || "All of us";
 function text(
   c,
@@ -303,13 +304,15 @@ function show(n) {
 }
 function returnEditor() {
   $('styles').focus({preventScroll:true});
-  document.querySelector('.grid').scrollIntoView({block:'center'});
+  $('viewer').parentElement.scrollIntoView({block:'center'});
   focusPage();
 }
 $('design').onclick=()=>{ $('galleryTitle').focus({preventScroll:true}); $('designs').scrollIntoView({block:'start'}) };
 $('back').onclick=returnEditor;
 function choose(i,fromGallery=false){
-  if(i<0 || i>=(paid?12:3))return;
+  if(i<0 || i>=(home||paid?12:3))return;
+  if(home && !paid && i>=3) {paid=true;history.replaceState(history.state,'','#book')}
+  if(home && i<3) {choice[0]=i;if(!paid && choice[1]<3)choice[1]=i;}
   choice[+paid]=i;page=0;render();
   if(fromGallery)returnEditor();else focusPage();
 }
@@ -318,13 +321,21 @@ function render() {
   layout();
   $("premium").setAttribute("aria-pressed", paid);
   $("basic").setAttribute("aria-pressed", !paid);
-  $('sender').hidden=$('designs').hidden=$('design').hidden=!paid;
-  $('freeInfo').hidden=paid;
+  $('sender').hidden=!paid;
+  $('designs').hidden=$('design').hidden=!home&&!paid;
+  $('freeInfo').hidden=home||paid;
+  if(home){
+    $('farewellStudio').dataset.mode=paid?'book':'free';
+    $('online').hidden=paid;
+    $('bookNotes').hidden=!paid;
+    $('farewellStudio').dispatchEvent(new CustomEvent('studiochange',{detail:{recipient:$('who').value,cover:choice[0],paid}}));
+  }
   const select=$('styles');
-  if(select.length!==(paid?12:3))select.replaceChildren(...themes.slice(0,paid?12:3).map(([name],i)=>new Option(name,String(i))));
+  const total=home||paid?12:3;
+  if(select.length!==total)select.replaceChildren(...themes.slice(0,total).map(([name],i)=>new Option(name+(home?(i<3?' · Free':' · Keepsake'):''),String(i))));
   select.value=String(choice[+paid]);
   for(const grid of [$('choices'),$('gallery')]){
-  const full=grid.id==='gallery',count=full?(paid?12:0):3;
+  const full=grid.id==='gallery',count=full?(home||paid?12:0):3;
   if (grid.children.length !== count) grid.replaceChildren();
   for (let i = 0; i < count; i++) {
     let b = grid.children[i];
@@ -334,6 +345,7 @@ function render() {
       a.width = full?576:192;
       a.height = full?768:256;
       b.append(a, themes[i][0]);
+      if(home && full){const label=document.createElement('small');label.textContent=i<3?'Free':'Keepsake';b.append(label);}
       grid.append(b);
       b.onclick = () => choose(i,full);
     }
@@ -347,13 +359,13 @@ function render() {
   $("extras").hidden = $("actions").hidden = !paid;
   $("caption").textContent = paid
     ? "Photo book · Signature pages · No branding"
-    : "Unlimited cards and signers · Free online delivery";
+    : home ? 'Live preview · Sample notes only' : 'Unlimited cards and signers · Free online delivery';
   $("compare").textContent = paid
-    ? "Compare free card →"
+    ? (home?'Create an online card →':'Compare free card →')
     : "Preview a keepsake →";
   $("terms").textContent = paid
     ? "Downloads are free during testing. Suggested future price $1.99 per book."
-    : "This sample stays in your browser. Create an online card on the homepage to invite others.";
+    : home ? 'After publishing, open Manage to make a book with everyone’s real messages.' : 'This sample stays in your browser. Create an online card on the homepage to invite others.';
   $("count").textContent = notes.length + " notes";
   $("list").replaceChildren();
   notes.forEach(([name, msg], i) => {
@@ -413,7 +425,7 @@ function focusPage() {
 function mode(on) {
   paid = on;
   page = 0;
-  history.replaceState(null, "", paid ? "#book" : "#free");
+  history.replaceState(history.state, "", paid ? "#book" : "#free");
   render();
   focusPage();
 }
@@ -433,7 +445,8 @@ $("newcard").onclick = () => {
   if (!confirm("Clear all sample notes, photos and edits in this tab?")) return;
   notes = [];
   photos = {};
-  $("who").value = $("team").value = "";
+  if(!home) $("who").value = "";
+  $("team").value = "";
   $("note").reset();
   page = 0;
   render();
@@ -477,7 +490,11 @@ for (const k of ["cover", "group"])
       $("status").textContent = "Choose a JPG, PNG or WebP under 12 MB.";
     }
   };
-$("export").onclick = () => {
+$("export").onclick = async () => {
+  if(home&&!window.jspdf){
+    try{await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='/ac/book-pdf.js';script.onload=resolve;script.onerror=reject;document.head.append(script)})}
+    catch{$('status').textContent='PDF unavailable. Check your connection and retry.';return}
+  }
   try {
     const doc = new window.jspdf.jsPDF({ unit: "pt", format: [576, 768] }),
       a = document.createElement("canvas");
