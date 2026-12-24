@@ -1,6 +1,6 @@
 # Card studio handoff
 
-Reviewed Git revision `165d6346d3cfe75c752691eee579abfbb36552e6`. Production status requires separate verification.
+Reviewed Git revision `b59796755203c5067cff03f8c5e0b7149f9103d9`. Production status requires separate verification.
 
 New cards use the unlimited free tier with three fixed covers and no plan-count or signature-count limit. Apply anti-spam request limits separately. Existing cards retain their legacy settings and cover IDs. Use only Riviera, Meadow and Orbit for new online cards. Keep the twelve-design gallery on the homepage, with the shared online and book editor. Serve /keepsake/ as /#book, keep /keepsake/private/ isolated. Use preview.mjs on the original preview. Verify qa-home15.cjs too. Published messages load locally through Manage. Keep sign-in and checkout on hold. Downloads are free during testing. $1.99 is an optional survey price. Use NEXT_PUBLIC_BUILD_ENV=production and NEXT_PUBLIC_SITE_URL=https://groupcardmaker.online for production builds. Index only home and pricing. Rebuild studio13/build.py and verify qa-layout14.cjs, qa-flow14.mjs and qa-new-free.mjs before release.
 
@@ -9,6 +9,7 @@ New cards use the unlimited free tier with three fixed covers and no plan-count 
 - `app/[...path]/page.tsx`
 - `backend/accounts.mjs`
 - `backend/cards.mjs`
+- `components/AccountArea.tsx`
 - `components/PageRenderer.tsx`
 - `components/custom-design/Album.tsx`
 - `components/custom-design/Cover13.tsx`
@@ -25,6 +26,8 @@ New cards use the unlimited free tier with three fixed covers and no plan-count 
 - `components/native/farewell.css`
 - `components/native/homeStudio.css`
 - `components/native/plans13.css`
+- `components/site/SiteChrome.tsx`
+- `content/cookies.json`
 - `content/home.json`
 - `content/pricing.json`
 - `content/privacy.json`
