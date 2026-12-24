@@ -1,0 +1,241 @@
+#farewellStudio .previewName {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#farewellStudio {
+  width: 100%;
+  margin: auto;
+  color: #302b27;
+  font:
+    16px/1.4 DM,
+    Arial,
+    sans-serif;
+}
+#farewellStudio .canvasWorkspace {
+  width: 100%;
+  margin: auto;
+  max-width: 1140px;
+  padding: 0 12px;
+}
+#farewellStudio .intro h1 {
+  font:
+    clamp(26px, 3vw, 38px)/1.1 Book,
+    serif;
+  letter-spacing: -0.045em;
+  margin: 10px 0;
+}
+#farewellStudio #gallery small {
+  display: block;
+  font: 600 12px DM;
+  color: #893926;
+  padding: 4px;
+}
+#farewellStudio #gallery button:nth-child(-n + 3) small {
+  color: #226451;
+}
+#farewellStudio #online {
+  display: grid;
+  gap: 14px;
+}
+#farewellStudio #online p,
+#farewellStudio #bookNotes p {
+  margin: 0 0 6px;
+  color: #62554a;
+  font-size: 14px;
+  line-height: 1.45;
+}
+#farewellStudio #online summary {
+  cursor: pointer;
+  color: #853b2d;
+  font-weight: 600;
+  font-size: 14px;
+}
+#farewellStudio .intro h1 {
+  color: #302b27;
+  text-transform: none;
+  max-width: none;
+}
+#farewellStudio #online .make,
+#farewellStudio #readyCard .make {
+  width: 100%;
+  background: #853b2d;
+  color: #fff;
+  font-size: 17px;
+  min-height: 50px;
+}
+#farewellStudio #online small {
+  color: #65564c;
+  font-size: 12px;
+}
+#farewellStudio #readyCard {
+  max-width: 680px;
+  width: 100%;
+  margin: 20px auto;
+  padding: 20px;
+  background: white;
+  border: 1px solid #decebe;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+#farewellStudio #readyCard > * {
+  margin-block: 10px;
+}
+#farewellStudio #panel button,
+#farewellStudio #panel input,
+#farewellStudio #panel select {
+  min-width: 0;
+}
+#farewellStudio #panel .photos input {
+  height: 100%;
+}
+#farewellStudio #gallery button {
+  min-width: 0;
+}
+#farewellStudio #bookNotes input {
+  flex: 1;
+}
+#farewellStudio #gallery button:hover {
+  transform: translateY(-3px);
+}
+#farewellStudio #gallery button {
+  transition: transform 0.18s;
+}
+#farewellStudio [hidden] {
+  display: none !important;
+}
+#farewellStudio #viewer,
+#farewellStudio #designs {
+  scroll-margin-top: 24px;
+}
+#farewellStudio #panel .bottom {
+  flex-wrap: wrap;
+}
+#farewellStudio #gallery button[aria-pressed="true"]:before {
+  content: none;
+}
+#farewellStudio #gallery button[aria-pressed="true"] {
+  border-color: #853b2d;
+}
+#farewellStudio #styles {
+  max-width: 55%;
+}
+#farewellStudio [role="alert"] {
+  color: #a53028 !important;
+}
+#farewellStudio #panel .link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#farewellStudio #designs {
+  padding-top: 20px;
+}
+#farewellStudio #galleryTitle {
+  font-family: Book, serif;
+}
+#farewellStudio #panel {
+  justify-content: space-evenly;
+}
+#farewellStudio #compare {
+  background: none;
+  color: #853b2d;
+}
+#farewellStudio #newcard {
+  font-size: 13px;
+}
+#farewellStudio .nav button {
+  display: grid;
+  place-items: center;
+}
+#farewellStudio #review:not([open]) {
+  display: none;
+}
+#farewellStudio #gallery canvas {
+  height: auto;
+}
+#farewellStudio canvas#page {
+  height: auto;
+}
+#farewellStudio #choices button {
+  min-width: 0;
+}
+#farewellStudio .grid {
+  margin: 0;
+}
+#farewellStudio #actions button {
+  white-space: normal;
+}
+#farewellStudio #online:has(.make:disabled) {
+  opacity: 0.8;
+}
+@media (min-width: 860px) {
+  #farewellStudio .canvasWorkspace {
+    padding-block: 12px;
+  }
+  #farewellStudio .intro p {
+    display: block;
+    font-size: 14px;
+    margin: 0 0 14px;
+  }
+  #farewellStudio #viewer .desk {
+    min-height: 350px;
+  }
+  #farewellStudio #panel {
+    min-height: clamp(495px, 66vh, 610px);
+  }
+}
+@media (max-width: 859px) {
+  #farewellStudio .canvasWorkspace {
+    max-width: 580px;
+    padding: 0 3px;
+  }
+  #farewellStudio .intro h1 {
+    margin-top: 20px;
+  }
+  #farewellStudio #panel {
+    gap: 13px;
+  }
+  #farewellStudio #gallery {
+    gap: 12px;
+  }
+  #farewellStudio #styles {
+    font-size: 14px;
+  }
+  #farewellStudio .line {
+    gap: 4px;
+  }
+  #farewellStudio #design {
+    line-height: 1.25;
+  }
+  #farewellStudio #tool {
+    padding-inline: 10px;
+  }
+  #farewellStudio #viewer .nav {
+    margin-top: 11px;
+  }
+  #farewellStudio #panel #choices button {
+    flex-direction: row;
+    gap: 3px;
+    font-size: 12px;
+  }
+  #farewellStudio #panel #choices canvas {
+    width: 29px;
+  }
+  #farewellStudio .intro p {
+    font-size: 14px;
+  }
+  #farewellStudio #viewer .desk {
+    padding: 14px 0 4px;
+  }
+  #farewellStudio #viewer #sheet {
+    width: min(56%, 26svh);
+  }
+  #farewellStudio #online {
+    gap: 9px;
+  }
+  #farewellStudio #online .make {
+    order: -1;
+  }
+}

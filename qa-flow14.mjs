@@ -129,6 +129,7 @@ try {
     await p.emulateMedia({media:'screen'});
     await p.getByText("Make a keepsake", { exact: true }).click();
     let f = p.frameLocator('iframe[title="Your farewell book"]');
+    await f.getByText('Your farewell book',{exact:true}).waitFor({state:'attached',timeout:15000});
     assert.equal(await f.locator("#who").inputValue(), "Taylor");
     assert.equal(await f.locator("#styles").inputValue(), String(i));
     for (let k = 0; k < 12; k++) {

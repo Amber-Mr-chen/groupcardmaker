@@ -42,7 +42,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   <li key={x}>{x}</li>
                 ))}
               </ul>
-              <a href={i ? "/keepsake/" : "/#tool"}>
+              <a href={i ? "/#book" : "/#tool"}>
                 {i ? "Try the free book demo" : "Create a free card"} →
               </a>
             </article>
